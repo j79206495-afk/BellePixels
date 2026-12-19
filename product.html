@@ -2,255 +2,403 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BellePixels | Product Details</title>
+    <title>Anniversary Gift Template | BellePixels</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    <style>
+        :root {
+            --sage: #A8B8A0;
+            --sage-dark: #6F846B;
+            --cream: #F9F6EF;
+            --peach: #EBC9B8;
+            --white: #FFFFFF;
+            --text: #454C43;
+            --muted: #858B80;
+        }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f8f6f0;
-  color: #37483b;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-header {
-  padding: 22px;
-  text-align: center;
-  background: #e4eadf;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
 
-.logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: bold;
-  color: #536c55;
-}
+        header {
+            background: var(--white);
+            padding: 22px 7%;
+            border-bottom: 1px solid #E8E5DC;
+        }
 
-.container {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 20px;
-}
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--sage-dark);
+            text-decoration: none;
+        }
 
-.back {
-  color: #647d62;
-  text-decoration: none;
-}
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            color: var(--muted);
+        }
 
-.details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-top: 30px;
-  align-items: start;
-}
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--sage-dark);
+            text-decoration: none;
+            font-size: 13px;
+        }
 
-.cover {
-  height: 430px;
-  padding: 30px;
-  background: #dce7d7;
-  border-radius: 12px;
-}
+        .product-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
 
-.cover-inner {
-  height: 100%;
-  background: #f9f6ed;
-  border: 1px solid #d6ddce;
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  box-shadow: 5px 7px 15px #00000014;
-}
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
 
-.cover-inner small {
-  letter-spacing: 3px;
-  font-size: 10px;
-  color: #75816c;
-}
+        .preview-box {
+            background: var(--peach);
+            padding: 25px;
+            border-radius: 18px;
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-.cover-inner h2 {
-  font-family: Georgia, serif;
-  font-size: 32px;
-  color: #536c55;
-  margin: 25px 0;
-}
+        .gift-cover {
+            background: var(--cream);
+            width: 100%;
+            max-width: 320px;
+            min-height: 350px;
+            padding: 35px 25px;
+            border: 2px solid white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
 
-.cover-inner p {
-  font-size: 12px;
-  color: #798371;
-}
+        .gift-cover .small-title {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--sage-dark);
+            margin-bottom: 20px;
+        }
 
-h1 {
-  font-family: Georgia, serif;
-}
+        .gift-cover h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            line-height: 1.2;
+            color: var(--sage-dark);
+            margin-bottom: 18px;
+        }
 
-.description {
-  line-height: 1.7;
-  color: #788074;
-}
+        .gift-cover .heart {
+            font-size: 35px;
+            color: #C98E83;
+            margin: 12px 0;
+        }
 
-.price {
-  font-size: 30px;
-  font-weight: bold;
-  color: #536c55;
-  margin: 20px 0;
-}
+        .gift-cover p {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
 
-ul {
-  padding-left: 22px;
-  line-height: 2;
-}
+        .product-info h1 {
+            font-size: 30px;
+            color: var(--sage-dark);
+            margin-bottom: 15px;
+        }
 
-.btn {
-  display: block;
-  padding: 15px;
-  background: #647d62;
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  border-radius: 7px;
-  margin-top: 15px;
-  cursor: pointer;
-  border: none;
-  width: 100%;
-  font-size: 16px;
-}
+        .tag {
+            display: inline-block;
+            background: #EDF1E9;
+            color: var(--sage-dark);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
 
-.secondary {
-  background: #e4eadf;
-  color: #536c55;
-}
+        .description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
 
-footer {
-  padding: 30px;
-  text-align: center;
-  background: #e4eadf;
-  color: #687564;
-}
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--sage-dark);
+            margin-bottom: 25px;
+        }
 
-@media(max-width:700px) {
-  .details {
-    grid-template-columns: 1fr;
-  }
+        .buy-button {
+            display: block;
+            width: 100%;
+            background: var(--sage-dark);
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
 
-  .cover {
-    height: 350px;
-  }
-}
-</style>
+        .buy-button:hover {
+            background: #596D55;
+        }
+
+        .section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid #E8E5DC;
+        }
+
+        .section h2 {
+            color: var(--sage-dark);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #EEECE5;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--sage-dark);
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .notice {
+            background: #F7E9E1;
+            padding: 18px;
+            border-radius: 10px;
+            color: #87675B;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            background: var(--white);
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 700px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-info h1 {
+                font-size: 26px;
+            }
+
+            .preview-box {
+                min-height: 350px;
+                padding: 18px;
+            }
+
+            .gift-cover {
+                min-height: 300px;
+            }
+
+            .product-container {
+                margin: 30px auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">BellePixels</div>
+    <a class="brand" href="index.html">BellePixels</a>
+
+    <div class="brand-subtitle">
+        DIGITAL PLANNERS & CREATIVE TEMPLATES
+    </div>
+
+    <a class="back-link" href="index.html">
+        ← Back to BellePixels
+    </a>
 </header>
 
-<div class="container">
+<main class="product-container">
 
-  <a class="back" href="index.html">← Back to Shop</a>
+    <div class="product-layout">
 
-  <div id="productDetails">
-    Loading product...
-  </div>
+        <!-- PRODUCT PREVIEW -->
 
-</div>
+        <div class="preview-box">
+
+            <div class="gift-cover">
+
+                <div class="small-title">
+                    A SPECIAL GIFT
+                </div>
+
+                <h2>
+                    Happy<br>
+                    Anniversary
+                </h2>
+
+                <div class="heart">♡</div>
+
+                <p>
+                    A little reminder<br>
+                    of a love worth celebrating.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+
+        <div class="product-info">
+
+            <span class="tag">
+                DIGITAL GIFT TEMPLATE
+            </span>
+
+            <h1>Anniversary Gift Template</h1>
+
+            <p class="description">
+                Celebrate a special milestone with a thoughtful and elegant
+                anniversary gift template. Personalize your message and create
+                a meaningful keepsake for someone special.
+            </p>
+
+            <div class="price">
+                ₱99.00
+            </div>
+
+            <button class="buy-button" onclick="buyNow()">
+                Buy Now
+            </button>
+
+            <div class="notice">
+                Digital product only. No physical item will be shipped.
+                Personalize and print your template after purchase.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WHAT'S INCLUDED -->
+
+    <section class="section">
+
+        <h2>What's Included</h2>
+
+        <ul class="features">
+            <li>Anniversary Gift Template</li>
+            <li>Elegant and romantic design</li>
+            <li>Personalized message space</li>
+            <li>Printable digital format</li>
+            <li>Easy-to-use gift layout</li>
+        </ul>
+
+    </section>
+
+    <!-- PRODUCT DESCRIPTION -->
+
+    <section class="section">
+
+        <h2>Make Your Anniversary Special</h2>
+
+        <p>
+            A simple but meaningful way to celebrate love, memories,
+            and special moments. This anniversary gift template is designed
+            to help you create a personalized gift that can be treasured
+            for years to come.
+        </p>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="section">
+
+        <h2>How It Works</h2>
+
+        <ul class="features">
+            <li>Purchase the digital template</li>
+            <li>Receive the digital file after confirmed payment</li>
+            <li>Personalize the template with your message</li>
+            <li>Print or share your finished gift</li>
+        </ul>
+
+    </section>
+
+</main>
 
 <footer>
-  © 2026 BellePixels | Plan. Create. Inspire.
+    © 2026 BellePixels. All rights reserved.
+    <br><br>
+    Plan beautifully. Create purposefully.
 </footer>
 
 <script>
-fetch("products.json")
-.then(response => {
-  if (!response.ok) {
-    throw new Error("Unable to load products");
-  }
-  return response.json();
-})
-.then(products => {
-
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get("id");
-
-  const product = products.find(item => item.id === id);
-
-  const details = document.getElementById("productDetails");
-
-  if (!product) {
-    details.innerHTML = "<h2>Product Not Found</h2>";
-    return;
-  }
-
-  document.title = "BellePixels | " + product.name;
-
-  details.innerHTML = `
-    <div class="details">
-
-      <div class="cover ${product.id}">
-        <div class="cover-inner">
-          <small>BELLEPIXELS</small>
-          <h2>${product.cover}</h2>
-          <p>${product.label}</p>
-          <small>PRINTABLE DIGITAL PRODUCT</small>
-        </div>
-      </div>
-
-      <div>
-
-        <h1>${product.name}</h1>
-
-        <p class="description">
-          ${product.description}
-        </p>
-
-        <div class="price">₱${product.price}</div>
-
-        <h3>What's Included</h3>
-
-        <ul>
-          ${product.features.map(feature =>
-            `<li>${feature}</li>`
-          ).join("")}
-        </ul>
-
-        <a class="btn secondary"
-           href="${product.pdf}"
-           target="_blank">
-           Preview PDF
-        </a>
-
-        <button class="btn" onclick="buyProduct()">
-          Buy Now
-        </button>
-
-      </div>
-
-    </div>
-  `;
-
-  window.currentProduct = product;
-
-})
-.catch(error => {
-  document.getElementById("productDetails").innerHTML =
-    "<h2>Unable to Load Product</h2>";
-
-  console.error(error);
-});
-
-function buyProduct() {
-  alert("Online payment and automatic delivery are not yet connected.");
-}
+    function buyNow() {
+        alert("Purchase and payment setup will be added soon.");
+    }
 </script>
 
 </body>
