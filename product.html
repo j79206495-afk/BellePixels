@@ -5,277 +5,317 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Product Details | BellePixels</title>
+<title>Our Collection | BellePixels</title>
 
 <style>
 :root {
-    --sage: #C5DDB0;
-    --peach: #F3DCC8;
-    --terracotta: #B87552;
-    --cream: #FAF7F0;
-    --dark: #394536;
-    --white: #FFFFFF;
+  --green: #C5DDB0;
+  --peach: #F3DCC8;
+  --terracotta: #B87552;
+  --cream: #FAF7F0;
+  --dark: #40382F;
+  --white: #FFFFFF;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--cream);
-    color: var(--dark);
-    line-height: 1.6;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
 }
 
 header {
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--cream);
-    border-bottom: 1px solid #e5e1d8;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #E8DFD4;
 }
 
 .logo {
-    font-family: Georgia, serif;
-    font-size: 27px;
-    font-weight: bold;
-    color: var(--dark);
-    text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--terracotta);
+  text-decoration: none;
 }
 
 .logo span {
-    color: var(--terracotta);
+  color: var(--dark);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
 }
 
 nav a {
-    text-decoration: none;
-    color: var(--dark);
-    font-size: 14px;
-    margin-left: 25px;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
 }
 
 nav a:hover {
-    color: var(--terracotta);
+  color: var(--terracotta);
 }
 
-.container {
-    max-width: 1100px;
-    margin: 60px auto;
-    padding: 0 25px;
+.hero {
+  padding: 65px 7%;
+  text-align: center;
+  background: var(--peach);
 }
 
-.breadcrumb {
-    font-size: 13px;
-    margin-bottom: 35px;
-    color: #777;
+.hero .tag {
+  display: inline-block;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
 }
 
-.breadcrumb a {
-    color: var(--terracotta);
-    text-decoration: none;
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 6vw, 55px);
+  margin-bottom: 18px;
 }
 
-.product-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 55px;
-    align-items: center;
+.hero h1 span {
+  color: var(--terracotta);
+}
+
+.hero p {
+  max-width: 550px;
+  margin: auto;
+  line-height: 1.8;
+  color: #66584C;
+}
+
+.shop {
+  padding: 60px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: #76695D;
+  line-height: 1.7;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+
+.filter-btn {
+  border: 1px solid #EADFD3;
+  background: white;
+  color: var(--dark);
+  padding: 12px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--terracotta);
+  color: white;
+}
+
+.search {
+  max-width: 500px;
+  margin: 0 auto 40px;
+}
+
+.search input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid #EADFD3;
+  border-radius: 30px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.product {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #EEE5DA;
+  transition: 0.25s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #40382F12;
 }
 
 .preview {
-    background: var(--sage);
-    padding: 35px;
-    border-radius: 20px;
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
-.preview-card {
-    background: var(--white);
-    width: 100%;
-    max-width: 330px;
-    min-height: 340px;
-    padding: 35px 25px;
-    border-radius: 12px;
-    box-shadow: 0 12px 30px #66745522;
-    text-align: center;
+.green {
+  background: #E1EBD8;
 }
 
-.preview-card h2 {
-    font-family: Georgia, serif;
-    font-size: 30px;
-    margin: 20px 0;
-    color: var(--dark);
+.peach {
+  background: #F7E6D8;
 }
 
-.preview-card p {
-    font-size: 13px;
-    color: #777;
+.cream {
+  background: #F1EBDD;
 }
 
-.preview-decoration {
-    width: 70px;
-    height: 70px;
-    background: var(--peach);
-    border-radius: 50%;
-    margin: 20px auto;
+.rose {
+  background: #EAD7CF;
 }
 
-.preview-lines {
-    margin-top: 30px;
+.paper {
+  background: white;
+  width: 145px;
+  height: 175px;
+  padding: 20px 13px;
+  box-shadow: 0 5px 15px #00000012;
+  text-align: center;
 }
 
-.preview-lines div {
-    height: 8px;
-    background: #e7e8df;
-    border-radius: 10px;
-    margin: 12px 0;
+.paper h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  margin: 20px 0 10px;
 }
 
-.product-info .category {
-    color: var(--terracotta);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+.paper p {
+  font-size: 9px;
+  color: #76695D;
 }
 
-.product-info h1 {
-    font-family: Georgia, serif;
-    font-size: 42px;
-    line-height: 1.2;
-    margin-bottom: 20px;
+.paper-line {
+  height: 5px;
+  background: var(--green);
+  margin: 9px 0;
+  border-radius: 5px;
 }
 
-.description {
-    color: #777;
-    margin-bottom: 25px;
+.product-info {
+  padding: 22px;
+}
+
+.product-info h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.product-info p {
+  color: #76695D;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
 }
 
 .price {
-    font-size: 30px;
-    font-weight: bold;
-    color: var(--terracotta);
-    margin-bottom: 25px;
+  color: var(--terracotta);
+  font-weight: bold;
+  font-size: 18px;
 }
 
-.buy-button {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: var(--dark);
-    color: white;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 30px;
-    font-size: 15px;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s;
+.view-btn {
+  background: var(--dark);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 12px;
+  transition: 0.2s;
 }
 
-.buy-button:hover {
-    background: var(--terracotta);
-    transform: translateY(-2px);
+.view-btn:hover {
+  background: var(--terracotta);
 }
 
-.note {
-    font-size: 12px;
-    color: #888;
-    text-align: center;
-    margin-top: 12px;
-}
-
-.included {
-    margin-top: 70px;
-    padding: 40px;
-    background: var(--white);
-    border-radius: 20px;
-}
-
-.included h2 {
-    font-family: Georgia, serif;
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-
-.included ul {
-    list-style: none;
-}
-
-.included li {
-    margin: 15px 0;
-    color: #666;
-}
-
-.included li::before {
-    content: "✓";
-    color: var(--terracotta);
-    font-weight: bold;
-    margin-right: 12px;
-}
-
-.back-button {
-    display: inline-block;
-    margin-top: 35px;
-    color: var(--terracotta);
-    text-decoration: none;
-    font-weight: bold;
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: #76695D;
+  display: none;
 }
 
 footer {
-    text-align: center;
-    padding: 30px;
-    margin-top: 60px;
-    background: var(--sage);
-    font-size: 13px;
+  background: var(--green);
+  padding: 35px 7%;
+  text-align: center;
 }
 
-@media (max-width: 768px) {
-    header {
-        padding: 18px 5%;
-    }
+footer p {
+  font-size: 13px;
+  margin: 10px 0;
+}
 
-    .logo {
-        font-size: 22px;
-    }
+footer a {
+  color: var(--dark);
+  text-decoration: none;
+}
 
-    nav a {
-        margin-left: 12px;
-        font-size: 12px;
-    }
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
 
-    .container {
-        margin: 35px auto;
-    }
+  nav {
+    justify-content: center;
+  }
 
-    .product-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
+  .hero {
+    padding: 50px 6%;
+  }
 
-    .preview {
-        min-height: 320px;
-        padding: 20px;
-    }
+  .shop {
+    padding: 45px 6%;
+  }
 
-    .preview-card {
-        min-height: 280px;
-    }
-
-    .product-info h1 {
-        font-size: 34px;
-    }
-
-    .included {
-        padding: 25px;
-    }
+  .section-heading h2 {
+    font-size: 30px;
+  }
 }
 </style>
 </head>
@@ -283,140 +323,196 @@ footer {
 <body>
 
 <header>
-    <a href="index.html" class="logo">
-        Belle<span>Pixels</span>
-    </a>
+  <a href="index.html" class="logo">Belle<span>Pixels</span></a>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#shop">Shop</a>
-    </nav>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
 </header>
 
-<main class="container">
+<section class="hero">
+  <div class="tag">BELLEPIXELS DIGITAL COLLECTION</div>
 
-    <div class="breadcrumb">
-        <a href="index.html">Home</a> /
-        <a href="index.html#shop">Shop</a> /
-        Product Details
+  <h1>Find Your <span>Perfect Template.</span></h1>
+
+  <p>
+    Discover beautiful and practical digital templates
+    designed to inspire your creativity and organize your everyday life.
+  </p>
+</section>
+
+<section class="shop">
+
+  <div class="section-heading">
+    <h2>Our Digital Collection</h2>
+    <p>Explore our collection of aesthetic Canva templates.</p>
+  </div>
+
+  <div class="search">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search for a template..."
+      oninput="filterProducts()"
+    >
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setCategory('All', this)">All Products</button>
+    <button class="filter-btn" onclick="setCategory('Business', this)">Business</button>
+    <button class="filter-btn" onclick="setCategory('Planner', this)">Planners</button>
+    <button class="filter-btn" onclick="setCategory('Social Media', this)">Social Media</button>
+  </div>
+
+  <div class="products" id="productGrid">
+
+    <div class="product" data-category="Business" data-name="business planner">
+      <div class="preview green">
+        <div class="paper">
+          <p>YOUR BUSINESS</p>
+          <h3>Business<br>Planner</h3>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <p>PLAN • CREATE • GROW</p>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h3>Business Planner</h3>
+        <p>Organize your goals, ideas, and business tasks beautifully.</p>
+        <div class="price-row">
+          <span class="price">₱199</span>
+          <a href="product.html?id=business" class="view-btn">View Details →</a>
+        </div>
+      </div>
     </div>
 
-    <section class="product-layout">
-
-        <div class="preview">
-            <div class="preview-card">
-                <p>BELLEPIXELS DIGITAL COLLECTION</p>
-
-                <div class="preview-decoration"></div>
-
-                <h2 id="preview-title">Business Planner</h2>
-
-                <p>Organize your ideas.<br>Make your goals happen.</p>
-
-                <div class="preview-lines">
-                    <div></div>
-                    <div></div>
-                    <div style="width:70%"></div>
-                </div>
-            </div>
+    <div class="product" data-category="Planner" data-name="daily planner">
+      <div class="preview peach">
+        <div class="paper">
+          <p>YOUR DAILY ROUTINE</p>
+          <h3>Daily<br>Planner</h3>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <p>MAKE TODAY COUNT</p>
         </div>
+      </div>
 
-        <div class="product-info">
-
-            <p class="category" id="category">Digital Template</p>
-
-            <h1 id="product-title">Business Planner</h1>
-
-            <p class="description" id="description">
-                A beautifully designed planner to help you organize
-                your business, manage your tasks, and plan your goals.
-            </p>
-
-            <div class="price" id="price">₱199</div>
-
-            <button class="buy-button" onclick="purchaseMessage()">
-                Buy Now
-            </button>
-
-            <p class="note">
-                Digital product · No physical item will be shipped
-            </p>
-
+      <div class="product-info">
+        <h3>Daily Planner</h3>
+        <p>Stay organized and plan your day with a clean aesthetic layout.</p>
+        <div class="price-row">
+          <span class="price">₱99</span>
+          <a href="product.html?id=daily" class="view-btn">View Details →</a>
         </div>
+      </div>
+    </div>
 
-    </section>
+    <div class="product" data-category="Social Media" data-name="social media kit">
+      <div class="preview cream">
+        <div class="paper">
+          <p>CONTENT CREATION</p>
+          <h3>Social<br>Media Kit</h3>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <p>CREATE YOUR BRAND</p>
+        </div>
+      </div>
 
-    <section class="included">
+      <div class="product-info">
+        <h3>Social Media Kit</h3>
+        <p>Create cohesive and beautiful posts for your online brand.</p>
+        <div class="price-row">
+          <span class="price">₱149</span>
+          <a href="product.html?id=social" class="view-btn">View Details →</a>
+        </div>
+      </div>
+    </div>
 
-        <h2>What's Included?</h2>
+    <div class="product" data-category="Planner" data-name="study planner">
+      <div class="preview rose">
+        <div class="paper">
+          <p>YOUR CREATIVE SPACE</p>
+          <h3>Study<br>Planner</h3>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <div class="paper-line"></div>
+          <p>LEARN • GROW • ACHIEVE</p>
+        </div>
+      </div>
 
-        <ul>
-            <li>Beautifully designed digital template</li>
-            <li>Easy-to-use layout</li>
-            <li>Organized sections for everyday use</li>
-            <li>Digital access after purchase setup</li>
-            <li>Made with care by BellePixels</li>
-        </ul>
+      <div class="product-info">
+        <h3>Study Planner</h3>
+        <p>Keep track of your subjects, assignments, and study goals.</p>
+        <div class="price-row">
+          <span class="price">₱99</span>
+          <a href="product.html?id=study" class="view-btn">View Details →</a>
+        </div>
+      </div>
+    </div>
 
-    </section>
+  </div>
 
-    <a href="index.html" class="back-button">
-        ← Back to Shop
-    </a>
+  <div class="empty" id="emptyMessage">
+    No templates found. Try another search.
+  </div>
 
-</main>
+</section>
 
 <footer>
-    © 2026 BellePixels. Beautiful Designs, Made for You.
+  <a href="index.html" class="logo">Belle<span>Pixels</span></a>
+  <p>Beautiful Designs. Made for You.</p>
+  <p>Digital templates made with creativity and care.</p>
+  <p>© 2026 BellePixels. All rights reserved.</p>
 </footer>
 
 <script>
-const products = {
-    business: {
-        name: "Business Planner",
-        category: "Business & Productivity",
-        price: "₱199",
-        description: "A beautifully designed planner to help you organize your business, manage your tasks, and plan your goals."
-    },
+let selectedCategory = "All";
 
-    daily: {
-        name: "Daily Planner",
-        category: "Daily Planning",
-        price: "₱99",
-        description: "Plan your day with a clean and aesthetic layout for tasks, priorities, notes, and daily goals."
-    },
+function setCategory(category, button) {
+  selectedCategory = category;
 
-    social: {
-        name: "Social Media Kit",
-        category: "Content Creation",
-        price: "₱149",
-        description: "Create a consistent and beautiful social media presence with stylish digital content templates."
-    },
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
 
-    study: {
-        name: "Study Planner",
-        category: "Study & Organization",
-        price: "₱99",
-        description: "Organize your school tasks, study schedules, deadlines, and goals in one aesthetic planner."
+  button.classList.add("active");
+
+  filterProducts();
+}
+
+function filterProducts() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const products = document.querySelectorAll(".product");
+  let visibleCount = 0;
+
+  products.forEach(product => {
+    const name = product.dataset.name;
+    const category = product.dataset.category;
+
+    const matchesSearch = name.includes(search);
+    const matchesCategory =
+      selectedCategory === "All" || category === selectedCategory;
+
+    if (matchesSearch && matchesCategory) {
+      product.style.display = "block";
+      visibleCount++;
+    } else {
+      product.style.display = "none";
     }
-};
+  });
 
-const params = new URLSearchParams(window.location.search);
-const productID = params.get("id") || "business";
-const product = products[productID] || products.business;
-
-document.getElementById("product-title").textContent = product.name;
-document.getElementById("preview-title").textContent = product.name;
-document.getElementById("category").textContent = product.category;
-document.getElementById("price").textContent = product.price;
-document.getElementById("description").textContent = product.description;
-
-document.title = product.name + " | BellePixels";
-
-function purchaseMessage() {
-    alert("Thank you for choosing BellePixels! Online checkout and automatic digital delivery are still being set up. Please check back soon.");
+  document.getElementById("emptyMessage").style.display =
+    visibleCount === 0 ? "block" : "none";
 }
 </script>
 
 </body>
 </html>
+
