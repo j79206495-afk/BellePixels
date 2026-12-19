@@ -1,17 +1,52 @@
 
-,
-{
-  "id": "budget",
-  "name": "Budget Planner",
-  "price": 129,
-  "description": "Track your expenses, organize your budget, and plan your savings.",
-  "coverText": "Plan • Save • Grow",
-  "pdf": "Budget_Planner.pdf",
-  "features": [
-    "Monthly Budget",
-    "Expense Tracker",
-    "Savings Goals",
-    "Bill Payment Tracker",
-    "Printable PDF Format"
-  ]
-}
+[
+  {
+    "id": "business",
+    "name": "Business Planner",
+    "price": 199,
+    "description": "A planner to organize your business goals and tasks.",
+    "pdf": "BellePixels_Daily_Planner.pdf",
+    "features": [
+      "Business planning pages",
+      "Goal tracker",
+      "Task organizer"
+    ]
+  },
+  {
+    "id": "daily",
+    "name": "Daily Planner",
+    "price": 99,
+    "description": "A printable daily planner for your everyday tasks.",
+    "pdf": "BellePixels_Daily_Planner.pdf",
+    "features": [
+      "Daily schedule",
+      "To-do list",
+      "Habit tracker",
+      "Daily reflection"
+    ]
+  },
+  {
+    "id": "social",
+    "name": "Social Media Kit",
+    "price": 149,
+    "description": "Templates to help organize your social media content.",
+    "pdf": "BellePixels_Daily_Planner.pdf",
+    "features": [
+      "Content planner",
+      "Post organizer",
+      "Social media ideas"
+    ]
+  },
+  {
+    "id": "study",
+    "name": "Study Planner",
+    "price": 99,
+    "description": "A printable planner for students.",
+    "pdf": "BellePixels_Daily_Planner.pdf",
+    "features": [
+      "Study schedule",
+      "Task tracker",
+      "Weekly planning"
+    ]
+  }
+]
