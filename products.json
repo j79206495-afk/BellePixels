@@ -4,49 +4,55 @@
     "id": "business",
     "name": "Business Planner",
     "price": 199,
-    "description": "A planner to organize your business goals and tasks.",
+    "description": "Organize your business goals, plans, and daily tasks with this printable planner.",
     "pdf": "BellePixels_Daily_Planner.pdf",
     "features": [
-      "Business planning pages",
-      "Goal tracker",
-      "Task organizer"
+      "Business Goal Planner",
+      "Daily Task Organizer",
+      "Business Notes",
+      "Printable PDF"
     ]
   },
   {
     "id": "daily",
     "name": "Daily Planner",
     "price": 99,
-    "description": "A printable daily planner for your everyday tasks.",
+    "description": "A printable daily planner to organize your schedule, priorities, and habits.",
     "pdf": "BellePixels_Daily_Planner.pdf",
     "features": [
-      "Daily schedule",
-      "To-do list",
-      "Habit tracker",
-      "Daily reflection"
+      "Daily Schedule",
+      "Priority List",
+      "To-Do List",
+      "Habit Tracker",
+      "Daily Reflection",
+      "Printable PDF"
     ]
   },
   {
     "id": "social",
     "name": "Social Media Kit",
     "price": 149,
-    "description": "Templates to help organize your social media content.",
+    "description": "Plan and organize your social media content with this digital kit.",
     "pdf": "BellePixels_Daily_Planner.pdf",
     "features": [
-      "Content planner",
-      "Post organizer",
-      "Social media ideas"
+      "Content Planner",
+      "Post Organizer",
+      "Social Media Ideas",
+      "Printable PDF"
     ]
   },
   {
     "id": "study",
     "name": "Study Planner",
     "price": 99,
-    "description": "A printable planner for students.",
+    "description": "Stay organized with a printable planner designed for study schedules and academic tasks.",
     "pdf": "BellePixels_Daily_Planner.pdf",
     "features": [
-      "Study schedule",
-      "Task tracker",
-      "Weekly planning"
+      "Study Schedule",
+      "Assignment Tracker",
+      "To-Do List",
+      "Weekly Planning",
+      "Printable PDF"
     ]
   }
 ]
