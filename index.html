@@ -4,32 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>BellePixels | Digital Planners</title>
+<title>BellePixels | Digital Planner Shop</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
   background: #f8f6f0;
-  color: #37483b;
+  color: #3f5141;
 }
 
 header {
   background: #e4eadf;
-  padding: 22px;
+  padding: 20px;
   text-align: center;
 }
 
 .logo {
   font-family: Georgia, serif;
-  font-size: 30px;
-  color: #536c55;
+  font-size: 32px;
   font-weight: bold;
+  color: #536c55;
 }
 
 nav {
@@ -40,140 +40,90 @@ nav a {
   text-decoration: none;
   color: #536c55;
   margin: 0 12px;
+  font-size: 14px;
 }
 
 .hero {
-  padding: 65px 20px;
+  padding: 60px 20px;
   text-align: center;
   background: #edf0e6;
 }
 
 .hero h1 {
   font-family: Georgia, serif;
-  font-size: 42px;
+  font-size: 40px;
   margin-bottom: 15px;
 }
 
 .hero p {
-  color: #667365;
   max-width: 550px;
   margin: auto;
   line-height: 1.7;
+  color: #71806f;
 }
 
 .shop {
-  padding: 45px 20px;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: auto;
+  padding: 45px 20px;
 }
 
 .shop h2 {
   text-align: center;
   font-family: Georgia, serif;
   font-size: 32px;
+  margin-bottom: 35px;
 }
 
-#productList {
+.products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 25px;
-  margin-top: 35px;
 }
 
-.card {
+.product {
   background: white;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 15px #0000000c;
+  box-shadow: 0 4px 15px #00000012;
 }
 
-.cover {
-  height: 270px;
-  padding: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cover-inner {
-  width: 100%;
-  height: 100%;
-  background: #f9f6ed;
-  border: 1px solid #d6ddce;
-  padding: 25px 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  box-shadow: 4px 5px 8px #00000014;
-}
-
-.cover-inner small {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #75816c;
-}
-
-.cover-inner h3 {
+.product h3 {
+  padding: 18px 18px 8px;
   font-family: Georgia, serif;
-  font-size: 25px;
-  color: #536c55;
-  margin: 20px 0;
+  font-size: 22px;
 }
 
-.cover-inner p {
-  font-size: 11px;
-  color: #798371;
-  letter-spacing: 1px;
-}
-
-.business {
-  background: #dce7d7;
-}
-
-.daily {
-  background: #e9e2d5;
-}
-
-.social {
-  background: #f0ddd6;
-}
-
-.study {
-  background: #d9e3e7;
-}
-
-.card-info {
-  padding: 20px;
-}
-
-.card-info h3 {
-  margin: 0 0 10px;
-}
-
-.description {
+.product p {
+  padding: 0 18px;
+  color: #788074;
   font-size: 14px;
   line-height: 1.6;
-  color: #788074;
-  min-height: 65px;
 }
 
 .price {
-  font-size: 22px;
+  padding: 15px 18px;
+  font-size: 23px;
   font-weight: bold;
   color: #536c55;
-  margin: 15px 0;
+}
+
+.preview {
+  width: 100%;
+  height: 350px;
+  border: none;
+  background: #e8e5dc;
 }
 
 .btn {
   display: block;
-  text-align: center;
+  margin: 0 18px 20px;
+  padding: 13px;
   background: #647d62;
   color: white;
-  padding: 13px;
-  border-radius: 7px;
   text-decoration: none;
+  text-align: center;
+  border-radius: 7px;
 }
 
 .btn:hover {
@@ -181,11 +131,21 @@ nav a {
 }
 
 footer {
-  text-align: center;
-  padding: 30px;
   background: #e4eadf;
+  padding: 30px;
+  text-align: center;
   color: #687564;
   font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .preview {
+    height: 300px;
+  }
 }
 </style>
 </head>
@@ -212,9 +172,9 @@ footer {
 </section>
 
 <section class="shop" id="shop">
-  <h2>Our Products</h2>
+  <h2>Our Digital Products</h2>
 
-  <div id="productList">
+  <div class="products" id="productList">
     Loading products...
   </div>
 </section>
@@ -229,51 +189,52 @@ fetch("products.json")
   if (!response.ok) {
     throw new Error("Unable to load products");
   }
+
   return response.json();
 })
 .then(products => {
+
   const list = document.getElementById("productList");
 
   list.innerHTML = "";
 
   products.forEach(product => {
+
     const card = document.createElement("div");
-    card.className = "card";
+
+    card.className = "product";
 
     card.innerHTML = `
-      <div class="cover ${product.id}">
-        <div class="cover-inner">
-          <small>BELLEPIXELS</small>
-          <h3>${product.cover}</h3>
-          <p>${product.label}</p>
-          <small>PRINTABLE DIGITAL PRODUCT</small>
-        </div>
-      </div>
+      <iframe
+        class="preview"
+        src="${product.pdf}#page=1&toolbar=0&navpanes=0"
+        loading="lazy">
+      </iframe>
 
-      <div class="card-info">
-        <h3>${product.name}</h3>
+      <h3>${product.name}</h3>
 
-        <div class="description">
-          ${product.description}
-        </div>
+      <p>${product.description}</p>
 
-        <div class="price">₱${product.price}</div>
+      <div class="price">₱${product.price}</div>
 
-        <a class="btn"
-          href="product.html?id=${encodeURIComponent(product.id)}">
-          View Product
-        </a>
-      </div>
+      <a class="btn"
+         href="product.html?id=${encodeURIComponent(product.id)}">
+         View Product
+      </a>
     `;
 
     list.appendChild(card);
+
   });
+
 })
 .catch(error => {
+
   document.getElementById("productList").innerHTML =
-    "<p>Unable to load products. Please refresh the page.</p>";
+    "<p>Unable to load products. Please try again.</p>";
 
   console.error(error);
+
 });
 </script>
 
