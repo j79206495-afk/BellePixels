@@ -6,10 +6,13 @@
     "price": 199,
     "description": "Organize your business goals, plans, and daily tasks with this printable planner.",
     "pdf": "BellePixels_Daily_Planner.pdf",
+    "cover": "BUSINESS PLANNER",
+    "label": "FOR YOUR BUSINESS",
     "features": [
       "Business Goal Planner",
       "Daily Task Organizer",
       "Business Notes",
+      "Goal Tracking",
       "Printable PDF"
     ]
   },
@@ -19,6 +22,8 @@
     "price": 99,
     "description": "A printable daily planner to organize your schedule, priorities, and habits.",
     "pdf": "BellePixels_Daily_Planner.pdf",
+    "cover": "DAILY PLANNER",
+    "label": "MAKE EVERY DAY COUNT",
     "features": [
       "Daily Schedule",
       "Priority List",
@@ -34,10 +39,13 @@
     "price": 149,
     "description": "Plan and organize your social media content with this digital kit.",
     "pdf": "BellePixels_Daily_Planner.pdf",
+    "cover": "SOCIAL MEDIA KIT",
+    "label": "CREATE WITH PURPOSE",
     "features": [
       "Content Planner",
       "Post Organizer",
       "Social Media Ideas",
+      "Content Calendar",
       "Printable PDF"
     ]
   },
@@ -47,6 +55,8 @@
     "price": 99,
     "description": "Stay organized with a printable planner designed for study schedules and academic tasks.",
     "pdf": "BellePixels_Daily_Planner.pdf",
+    "cover": "STUDY PLANNER",
+    "label": "YOUR STUDY JOURNEY",
     "features": [
       "Study Schedule",
       "Assignment Tracker",
