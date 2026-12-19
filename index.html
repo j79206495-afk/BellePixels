@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BellePixels | Digital Template Store</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #FAF7F0;
+  color: #443C35;
+}
+
+header {
+  background: #C5DDB0;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #443C35;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: #F3DCC8;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: #B87552;
+  color: white;
+  padding: 14px 25px;
+  text-decoration: none;
+  border-radius: 25px;
+  display: inline-block;
+}
+
+.products {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.product {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.product h3 {
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #C5DDB0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BellePixels</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Beautiful Designs, Made for You</h1>
+  <p>Discover aesthetic Canva templates for your everyday creativity.</p>
+  <a href="#shop" class="btn">Explore Templates</a>
+</section>
+
+<section class="products" id="shop">
+  <h2>Our Digital Collection</h2>
+
+  <div class="product-grid">
+
+    <div class="product">
+      <h3>Business Planner</h3>
+      <p>Organize your business with a beautiful planner.</p>
+      <br>
+      <strong>₱199</strong>
+    </div>
+
+    <div class="product">
+      <h3>Daily Planner</h3>
+      <p>Plan your days with style and simplicity.</p>
+      <br>
+      <strong>₱99</strong>
+    </div>
+
+    <div class="product">
+      <h3>Social Media Kit</h3>
+      <p>Beautiful templates for your online brand.</p>
+      <br>
+      <strong>₱149</strong>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 BellePixels | Digital Templates
+</footer>
+
+</body>
+</html>
