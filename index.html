@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BellePixels | Digital Planners & Templates</title>
 
     <style>
@@ -29,6 +30,8 @@
             color: var(--text);
         }
 
+        /* HEADER */
+
         header {
             background: var(--white);
             padding: 22px 7%;
@@ -48,6 +51,8 @@
             margin-top: 5px;
             color: var(--muted);
         }
+
+        /* WELCOME SECTION */
 
         .welcome {
             padding: 55px 7%;
@@ -89,6 +94,8 @@
             font-size: 15px;
         }
 
+        /* PRODUCT CATALOG DESIGN */
+
         .catalog {
             max-width: 1000px;
             margin: 50px auto;
@@ -111,7 +118,7 @@
             font-size: 14px;
         }
 
-        #product-list {
+        .product-list {
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -193,11 +200,7 @@
             white-space: nowrap;
         }
 
-        .empty-message {
-            text-align: center;
-            padding: 35px;
-            color: var(--muted);
-        }
+        /* FOOTER */
 
         footer {
             text-align: center;
@@ -208,7 +211,10 @@
             margin-top: 50px;
         }
 
+        /* MOBILE DESIGN */
+
         @media (max-width: 600px) {
+
             header {
                 text-align: center;
             }
@@ -254,31 +260,52 @@
 
     <header>
         <div class="brand">BellePixels</div>
-        <div class="brand-subtitle">DIGITAL PLANNERS & CREATIVE TEMPLATES</div>
+        <div class="brand-subtitle">
+            DIGITAL PLANNERS & CREATIVE TEMPLATES
+        </div>
     </header>
 
     <section class="welcome">
+
         <div class="logo">BP</div>
 
         <div class="welcome-text">
             <h1>Welcome to BellePixels</h1>
+
             <p>
                 Discover thoughtfully designed digital planners and creative
                 templates to help you organize your goals, simplify your tasks,
                 and make every day more productive.
             </p>
         </div>
+
     </section>
 
     <main class="catalog">
+
         <div class="catalog-heading">
             <h2>Our Digital Products</h2>
-            <p>Explore our collection and find the perfect planner for you.</p>
+
+            <p>
+                Explore our collection and find the perfect planner for you.
+            </p>
         </div>
 
-        <div id="product-list">
-            <div class="empty-message">Loading products...</div>
+        <!--
+        PRODUCT CATALOG
+
+        Kapag may bagong product:
+        1. Magdagdag ng bagong product-card.
+        2. I-link sa sariling HTML file.
+        3. Ilagay ang image, title, description at price.
+        -->
+
+        <div class="product-list">
+
+            <!-- PRODUCTS WILL BE ADDED HERE -->
+
         </div>
+
     </main>
 
     <footer>
@@ -286,71 +313,6 @@
         <br><br>
         Plan beautifully. Create purposefully.
     </footer>
-
-    <script>
-        async function loadProducts() {
-            const productList = document.getElementById("product-list");
-
-            try {
-                const response = await fetch("products.json");
-
-                if (!response.ok) {
-                    throw new Error("Unable to load products.");
-                }
-
-                const products = await response.json();
-
-                productList.innerHTML = "";
-
-                products.forEach(product => {
-                    const card = document.createElement("a");
-
-                    card.className = "product-card";
-                    card.href = product.page || (product.id + ".html");
-
-                    const imageContent = product.image
-                        ? `<img src="${product.image}" alt="${product.name}">`
-                        : `<span>${product.cover || product.name}</span>`;
-
-                    card.innerHTML = `
-                        <div class="product-image">
-                            ${imageContent}
-                        </div>
-
-                        <div class="product-info">
-                            <h3>${product.name}</h3>
-                            <p>${product.description || "Explore this digital product."}</p>
-                            <span class="product-label">
-                                ${product.label || "DIGITAL PRODUCT"}
-                            </span>
-                        </div>
-
-                        <div class="product-price">
-                            ₱${Number(product.price).toFixed(2)}
-                        </div>
-                    `;
-
-                    productList.appendChild(card);
-                });
-
-                if (products.length === 0) {
-                    productList.innerHTML =
-                        '<div class="empty-message">No products available yet.</div>';
-                }
-
-            } catch (error) {
-                productList.innerHTML = `
-                    <div class="empty-message">
-                        Unable to load products.<br>
-                        Please check your products.json file.
-                    </div>
-                `;
-                console.error(error);
-            }
-        }
-
-        loadProducts();
-    </script>
 
 </body>
 </html>
