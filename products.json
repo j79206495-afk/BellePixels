@@ -1,0 +1,17 @@
+
+,
+{
+  "id": "budget",
+  "name": "Budget Planner",
+  "price": 129,
+  "description": "Track your expenses, organize your budget, and plan your savings.",
+  "coverText": "Plan • Save • Grow",
+  "pdf": "Budget_Planner.pdf",
+  "features": [
+    "Monthly Budget",
+    "Expense Tracker",
+    "Savings Goals",
+    "Bill Payment Tracker",
+    "Printable PDF Format"
+  ]
+}
