@@ -2,428 +2,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BellePixels | Digital Planners & Templates</title>
 
-<title>BellePixels | Digital Products</title>
+    <style>
+        :root {
+            --sage: #A8B8A0;
+            --sage-dark: #6F846B;
+            --cream: #F9F6EF;
+            --peach: #EBC9B8;
+            --white: #FFFFFF;
+            --text: #454C43;
+            --muted: #858B80;
+        }
 
-<style>
-:root {
-  --sage: #71866B;
-  --sage-dark: #53694F;
-  --sage-light: #E4EBDD;
-  --cream: #FAF7F0;
-  --peach: #EBCFC1;
-  --text: #3E4B3D;
-  --white: #FFFFFF;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
 
-body {
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--text);
-}
+        header {
+            background: var(--white);
+            padding: 22px 7%;
+            border-bottom: 1px solid #E8E5DC;
+        }
 
-/* HEADER */
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--sage-dark);
+        }
 
-header {
-  background: var(--sage-light);
-  padding: 25px 15px;
-  text-align: center;
-}
+        .brand-subtitle {
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            color: var(--muted);
+        }
 
-.logo {
-  font-family: Georgia, serif;
-  font-size: 32px;
-  font-weight: bold;
-  color: var(--sage-dark);
-  letter-spacing: 1px;
-}
+        .welcome {
+            padding: 55px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            background: var(--sage);
+            flex-wrap: wrap;
+        }
 
-.logo-sub {
-  font-size: 12px;
-  margin-top: 6px;
-  letter-spacing: 2px;
-  color: var(--sage);
-}
+        .logo {
+            width: 115px;
+            height: 115px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            color: var(--sage-dark);
+            border: 5px solid rgba(255,255,255,0.5);
+        }
 
-nav {
-  margin-top: 18px;
-}
+        .welcome-text {
+            max-width: 500px;
+        }
 
-nav a {
-  text-decoration: none;
-  color: var(--sage-dark);
-  margin: 0 12px;
-  font-size: 14px;
-}
+        .welcome-text h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: white;
+        }
 
-/* WELCOME */
+        .welcome-text p {
+            line-height: 1.7;
+            color: white;
+            font-size: 15px;
+        }
 
-.welcome {
-  text-align: center;
-  padding: 40px 20px 35px;
-  background: var(--cream);
-}
+        .catalog {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
 
-.profile-logo {
-  width: 85px;
-  height: 85px;
-  margin: auto;
-  border-radius: 50%;
-  background: var(--sage-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #D3DDCA;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  color: var(--sage-dark);
-}
+        .catalog-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
 
-.welcome h1 {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  margin-top: 18px;
-}
+        .catalog-heading h2 {
+            font-size: 27px;
+            color: var(--sage-dark);
+            margin-bottom: 10px;
+        }
 
-.welcome p {
-  max-width: 500px;
-  margin: 12px auto 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #758071;
-}
+        .catalog-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
 
-/* PRODUCT CATALOG */
+        #product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
 
-.catalog {
-  max-width: 850px;
-  margin: auto;
-  padding: 10px 18px 50px;
-}
+        .product-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px;
+            background: var(--white);
+            border-radius: 14px;
+            border: 1px solid #E8E5DC;
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.2s;
+        }
 
-.catalog-title {
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  color: var(--sage-dark);
-  margin-bottom: 25px;
-}
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(80,90,70,0.08);
+        }
 
-.product-list {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-}
+        .product-image {
+            width: 105px;
+            height: 125px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: var(--peach);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            color: var(--sage-dark);
+            font-weight: bold;
+            font-size: 13px;
+            overflow: hidden;
+        }
 
-/* PRODUCT ITEM */
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-.product-item {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  min-height: 100px;
-  padding: 10px;
-  background: var(--white);
-  border: 2px solid var(--sage);
-  border-radius: 23px;
-  text-decoration: none;
-  color: var(--text);
-  box-shadow: 0 3px 8px #53694F10;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
+        .product-info {
+            flex: 1;
+        }
 
-.product-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 12px #53694F22;
-}
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
 
-/* THUMBNAIL */
+        .product-info p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
 
-.product-thumb {
-  width: 68px;
-  height: 78px;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--sage-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+        .product-label {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--sage-dark);
+            background: #EDF1E9;
+            padding: 6px 9px;
+            border-radius: 20px;
+        }
 
-.product-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+        .product-price {
+            background: var(--sage-dark);
+            color: white;
+            padding: 12px 17px;
+            border-radius: 10px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
 
-.thumb-cover {
-  width: 85%;
-  height: 90%;
-  padding: 5px;
-  background: #F8F4E9;
-  border: 1px solid #D3DDCA;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+        }
 
-.thumb-cover small {
-  font-size: 6px;
-  letter-spacing: 1px;
-  color: var(--sage);
-}
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            background: var(--white);
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 50px;
+        }
 
-.thumb-cover strong {
-  font-family: Georgia, serif;
-  font-size: 10px;
-  color: var(--sage-dark);
-  margin: 7px 0;
-}
+        @media (max-width: 600px) {
+            header {
+                text-align: center;
+            }
 
-/* PRODUCT NAME */
+            .welcome {
+                text-align: center;
+                padding: 40px 20px;
+                gap: 20px;
+            }
 
-.product-info {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-}
+            .welcome-text h1 {
+                font-size: 26px;
+            }
 
-.product-name {
-  font-size: 14px;
-  line-height: 1.5;
-  font-weight: 500;
-}
+            .product-card {
+                gap: 12px;
+                padding: 12px;
+            }
 
-.product-label {
-  margin-top: 5px;
-  font-size: 11px;
-  color: #8A9585;
-}
+            .product-image {
+                width: 80px;
+                height: 105px;
+                font-size: 11px;
+            }
 
-/* PRICE */
+            .product-info h3 {
+                font-size: 15px;
+            }
 
-.price-box {
-  flex-shrink: 0;
-  min-width: 65px;
-  max-width: 80px;
-  padding: 10px 6px;
-  border-radius: 8px;
-  background: var(--sage);
-  color: white;
-  text-align: center;
-}
+            .product-info p {
+                font-size: 11px;
+            }
 
-.price {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.price-label {
-  font-size: 9px;
-  margin-top: 4px;
-}
-
-/* FOOTER */
-
-footer {
-  background: var(--sage-light);
-  padding: 25px 15px;
-  text-align: center;
-  color: var(--sage-dark);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-/* MOBILE */
-
-@media(max-width: 400px) {
-  .product-item {
-    gap: 9px;
-    min-height: 90px;
-    padding: 8px;
-    border-radius: 19px;
-  }
-
-  .product-thumb {
-    width: 58px;
-    height: 68px;
-  }
-
-  .product-name {
-    font-size: 12px;
-  }
-
-  .price-box {
-    min-width: 58px;
-    padding: 9px 4px;
-  }
-
-  .price {
-    font-size: 12px;
-  }
-}
-</style>
+            .product-price {
+                font-size: 12px;
+                padding: 9px 10px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">BellePixels</div>
+    <header>
+        <div class="brand">BellePixels</div>
+        <div class="brand-subtitle">DIGITAL PLANNERS & CREATIVE TEMPLATES</div>
+    </header>
 
-  <div class="logo-sub">
-    DIGITAL PLANNERS & CREATIVE TEMPLATES
-  </div>
+    <section class="welcome">
+        <div class="logo">BP</div>
 
-  <nav>
-    <a href="index.html">Home</a>
-  </nav>
-</header>
-
-<section class="welcome">
-
-  <div class="profile-logo">
-    BP
-  </div>
-
-  <h1>Welcome to BellePixels!</h1>
-
-  <p>
-    Little plans, beautiful moments.
-    Discover printable planners and digital products
-    made to inspire your everyday life.
-  </p>
-
-</section>
-
-<section class="catalog" id="products">
-
-  <h2 class="catalog-title">
-    Our Digital Products
-  </h2>
-
-  <div class="product-list" id="productList">
-    Loading products...
-  </div>
-
-</section>
-
-<footer>
-  <strong>BellePixels</strong><br>
-  Plan. Create. Inspire.<br>
-  © 2026 BellePixels. All rights reserved.
-</footer>
-
-<script>
-
-fetch("products.json")
-.then(response => {
-  if (!response.ok) {
-    throw new Error("Products database not found");
-  }
-
-  return response.json();
-})
-.then(products => {
-
-  const list = document.getElementById("productList");
-
-  list.innerHTML = "";
-
-  products.forEach(product => {
-
-    const item = document.createElement("a");
-
-    item.className = "product-item";
-
-    item.href =
-      "product.html?id=" + encodeURIComponent(product.id);
-
-    let thumbnail = "";
-
-    if (product.image) {
-
-      thumbnail = `
-        <img
-          src="${product.image}"
-          alt="${product.name}"
-          onerror="this.style.display='none';">
-      `;
-
-    } else {
-
-      thumbnail = `
-        <div class="thumb-cover">
-          <small>BELLEPIXELS</small>
-          <strong>${product.cover || product.name}</strong>
-          <small>PRINTABLE</small>
+        <div class="welcome-text">
+            <h1>Welcome to BellePixels</h1>
+            <p>
+                Discover thoughtfully designed digital planners and creative
+                templates to help you organize your goals, simplify your tasks,
+                and make every day more productive.
+            </p>
         </div>
-      `;
+    </section>
 
-    }
-
-    item.innerHTML = `
-
-      <div class="product-thumb">
-        ${thumbnail}
-      </div>
-
-      <div class="product-info">
-
-        <div class="product-name">
-          ${product.name}
+    <main class="catalog">
+        <div class="catalog-heading">
+            <h2>Our Digital Products</h2>
+            <p>Explore our collection and find the perfect planner for you.</p>
         </div>
 
-        <div class="product-label">
-          Digital Product
+        <div id="product-list">
+            <div class="empty-message">Loading products...</div>
         </div>
+    </main>
 
-      </div>
+    <footer>
+        © 2026 BellePixels. All rights reserved.
+        <br><br>
+        Plan beautifully. Create purposefully.
+    </footer>
 
-      <div class="price-box">
+    <script>
+        async function loadProducts() {
+            const productList = document.getElementById("product-list");
 
-        <div class="price">
-          ₱${product.price}
-        </div>
+            try {
+                const response = await fetch("products.json");
 
-        <div class="price-label">
-          VIEW PRODUCT
-        </div>
+                if (!response.ok) {
+                    throw new Error("Unable to load products.");
+                }
 
-      </div>
+                const products = await response.json();
 
-    `;
+                productList.innerHTML = "";
 
-    list.appendChild(item);
+                products.forEach(product => {
+                    const card = document.createElement("a");
 
-  });
+                    card.className = "product-card";
+                    card.href = product.page || (product.id + ".html");
 
-})
-.catch(error => {
+                    const imageContent = product.image
+                        ? `<img src="${product.image}" alt="${product.name}">`
+                        : `<span>${product.cover || product.name}</span>`;
 
-  document.getElementById("productList").innerHTML = `
-    <p style="text-align:center;padding:25px;">
-      Products could not be loaded.<br>
-      Please check products.json.
-    </p>
-  `;
+                    card.innerHTML = `
+                        <div class="product-image">
+                            ${imageContent}
+                        </div>
 
-  console.error(error);
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p>${product.description || "Explore this digital product."}</p>
+                            <span class="product-label">
+                                ${product.label || "DIGITAL PRODUCT"}
+                            </span>
+                        </div>
 
-});
+                        <div class="product-price">
+                            ₱${Number(product.price).toFixed(2)}
+                        </div>
+                    `;
 
-</script>
+                    productList.appendChild(card);
+                });
+
+                if (products.length === 0) {
+                    productList.innerHTML =
+                        '<div class="empty-message">No products available yet.</div>';
+                }
+
+            } catch (error) {
+                productList.innerHTML = `
+                    <div class="empty-message">
+                        Unable to load products.<br>
+                        Please check your products.json file.
+                    </div>
+                `;
+                console.error(error);
+            }
+        }
+
+        loadProducts();
+    </script>
 
 </body>
 </html>
