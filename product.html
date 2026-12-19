@@ -8,212 +8,143 @@
 <title>BellePixels | Product Details</title>
 
 <style>
-:root {
-    --sage: #C5DDB0;
-    --dark-sage: #78966B;
-    --cream: #FFFDF7;
-    --peach: #F6D7C3;
-    --dark: #40382F;
-}
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--cream);
-    color: var(--dark);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f6f0;
+  color: #37483b;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 7%;
-    background: white;
-    border-bottom: 1px solid #eee;
+  padding: 22px;
+  text-align: center;
+  background: #e4eadf;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: var(--dark-sage);
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--dark);
-    margin-left: 20px;
-    font-size: 14px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  color: #536c55;
 }
 
 .container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 50px 20px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
 }
 
-.product {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 45px;
-    align-items: start;
+.back {
+  color: #647d62;
+  text-decoration: none;
 }
 
-.preview-card {
-    background: var(--sage);
-    padding: 25px;
-    border-radius: 20px;
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 30px;
+  align-items: start;
 }
 
-.preview-heading {
-    text-align: center;
-    margin-bottom: 20px;
+.cover {
+  height: 430px;
+  padding: 30px;
+  background: #dce7d7;
+  border-radius: 12px;
 }
 
-.preview-heading h2 {
-    font-size: 23px;
+.cover-inner {
+  height: 100%;
+  background: #f9f6ed;
+  border: 1px solid #d6ddce;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 5px 7px 15px #00000014;
 }
 
-.preview-heading p {
-    font-size: 13px;
-    margin-top: 8px;
+.cover-inner small {
+  letter-spacing: 3px;
+  font-size: 10px;
+  color: #75816c;
 }
 
-.preview-frame {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
+.cover-inner h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: #536c55;
+  margin: 25px 0;
 }
 
-iframe {
-    width: 100%;
-    height: 600px;
-    border: none;
-    display: block;
+.cover-inner p {
+  font-size: 12px;
+  color: #798371;
 }
 
-.preview-note {
-    text-align: center;
-    font-size: 12px;
-    margin-top: 15px;
-}
-
-.product-info {
-    padding: 15px 0;
-}
-
-.label {
-    display: inline-block;
-    background: var(--peach);
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.product-info h1 {
-    font-size: 35px;
-    margin-bottom: 15px;
+h1 {
+  font-family: Georgia, serif;
 }
 
 .description {
-    line-height: 1.7;
-    color: #665E55;
-    margin-bottom: 20px;
+  line-height: 1.7;
+  color: #788074;
 }
 
 .price {
-    font-size: 32px;
-    font-weight: bold;
-    color: var(--dark-sage);
-    margin: 20px 0;
+  font-size: 30px;
+  font-weight: bold;
+  color: #536c55;
+  margin: 20px 0;
 }
 
-.section-title {
-    margin: 25px 0 15px;
-}
-
-.features {
-    list-style: none;
-    line-height: 2.2;
-}
-
-.features li::before {
-    content: "✓ ";
-    color: var(--dark-sage);
-    font-weight: bold;
-}
-
-.buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 30px;
-    flex-wrap: wrap;
+ul {
+  padding-left: 22px;
+  line-height: 2;
 }
 
 .btn {
-    display: inline-block;
-    padding: 15px 25px;
-    border-radius: 10px;
-    text-decoration: none;
-    text-align: center;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
+  display: block;
+  padding: 15px;
+  background: #647d62;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 7px;
+  margin-top: 15px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  font-size: 16px;
 }
 
-.btn-primary {
-    background: var(--dark-sage);
-    color: white;
-}
-
-.btn-secondary {
-    background: var(--peach);
-    color: var(--dark);
-}
-
-.notice {
-    background: #F4EFE5;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 25px;
-    font-size: 13px;
-    line-height: 1.6;
+.secondary {
+  background: #e4eadf;
+  color: #536c55;
 }
 
 footer {
-    text-align: center;
-    padding: 30px 15px;
-    background: var(--sage);
-    margin-top: 50px;
-    font-size: 13px;
+  padding: 30px;
+  text-align: center;
+  background: #e4eadf;
+  color: #687564;
 }
 
-@media(max-width: 768px) {
-    .product {
-        grid-template-columns: 1fr;
-    }
+@media(max-width:700px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
 
-    .product-info h1 {
-        font-size: 29px;
-    }
-
-    iframe {
-        height: 480px;
-    }
-
-    header {
-        padding: 18px 5%;
-    }
-
-    nav a {
-        margin-left: 10px;
-    }
+  .cover {
+    height: 350px;
+  }
 }
 </style>
 </head>
@@ -221,153 +152,104 @@ footer {
 <body>
 
 <header>
-    <div class="logo">BellePixels</div>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#shop">Shop</a>
-    </nav>
+  <div class="logo">BellePixels</div>
 </header>
 
 <div class="container">
-    <div class="product">
 
-        <div class="preview-card">
-            <div class="preview-heading">
-                <h2>Product Preview</h2>
-                <p>Explore your digital product</p>
-            </div>
+  <a class="back" href="index.html">← Back to Shop</a>
 
-            <div class="preview-frame">
-                <iframe id="pdfPreview" title="Product PDF Preview"></iframe>
-            </div>
+  <div id="productDetails">
+    Loading product...
+  </div>
 
-            <p class="preview-note">
-                Scroll through the PDF preview.
-            </p>
-
-            <div class="buttons">
-                <a class="btn btn-secondary"
-                   id="openPreview"
-                   href="#"
-                   target="_blank">
-                   Open Preview
-                </a>
-            </div>
-        </div>
-
-        <div class="product-info">
-            <span class="label">DIGITAL DOWNLOAD</span>
-
-            <h1 id="productName">Loading product...</h1>
-
-            <p class="description" id="productDescription"></p>
-
-            <div class="price" id="productPrice"></div>
-
-            <h3 class="section-title">What's Included?</h3>
-
-            <ul class="features" id="productFeatures"></ul>
-
-            <h3 class="section-title">Product Details</h3>
-
-            <p class="description">
-                This is a digital product. No physical item
-                will be shipped. Use it digitally or print it
-                using a compatible device.
-            </p>
-
-            <div class="buttons">
-                <button class="btn btn-primary" onclick="buyProduct()">
-                    Buy Now
-                </button>
-
-                <a href="index.html#shop"
-                   class="btn btn-secondary">
-                   Back to Shop
-                </a>
-            </div>
-
-            <div class="notice">
-                <strong>Digital Product:</strong>
-                Full product delivery will be available
-                after successful payment.
-            </div>
-        </div>
-
-    </div>
 </div>
 
 <footer>
-    © 2026 BellePixels | Digital Products for Everyday Inspiration
+  © 2026 BellePixels | Plan. Create. Inspire.
 </footer>
 
 <script>
-let currentProduct;
-
 fetch("products.json")
 .then(response => {
-    if (!response.ok) {
-        throw new Error("Could not load product database");
-    }
-    return response.json();
+  if (!response.ok) {
+    throw new Error("Unable to load products");
+  }
+  return response.json();
 })
 .then(products => {
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id");
 
-    currentProduct = products.find(product => product.id === productId);
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
 
-    if (!currentProduct) {
-        document.getElementById("productName").textContent =
-            "Product Not Found";
-        document.getElementById("productDescription").textContent =
-            "This product does not exist or is no longer available.";
-        document.getElementById("productPrice").textContent = "";
-        return;
-    }
+  const product = products.find(item => item.id === id);
 
-    document.title = "BellePixels | " + currentProduct.name;
+  const details = document.getElementById("productDetails");
 
-    document.getElementById("productName").textContent =
-        currentProduct.name;
+  if (!product) {
+    details.innerHTML = "<h2>Product Not Found</h2>";
+    return;
+  }
 
-    document.getElementById("productDescription").textContent =
-        currentProduct.description;
+  document.title = "BellePixels | " + product.name;
 
-    document.getElementById("productPrice").textContent =
-        "₱" + currentProduct.price;
+  details.innerHTML = `
+    <div class="details">
 
-    const featureList = document.getElementById("productFeatures");
+      <div class="cover ${product.id}">
+        <div class="cover-inner">
+          <small>BELLEPIXELS</small>
+          <h2>${product.cover}</h2>
+          <p>${product.label}</p>
+          <small>PRINTABLE DIGITAL PRODUCT</small>
+        </div>
+      </div>
 
-    currentProduct.features.forEach(feature => {
-        const li = document.createElement("li");
-        li.textContent = feature;
-        featureList.appendChild(li);
-    });
+      <div>
 
-    document.getElementById("pdfPreview").src =
-        currentProduct.pdf;
+        <h1>${product.name}</h1>
 
-    document.getElementById("openPreview").href =
-        currentProduct.pdf;
+        <p class="description">
+          ${product.description}
+        </p>
+
+        <div class="price">₱${product.price}</div>
+
+        <h3>What's Included</h3>
+
+        <ul>
+          ${product.features.map(feature =>
+            `<li>${feature}</li>`
+          ).join("")}
+        </ul>
+
+        <a class="btn secondary"
+           href="${product.pdf}"
+           target="_blank">
+           Preview PDF
+        </a>
+
+        <button class="btn" onclick="buyProduct()">
+          Buy Now
+        </button>
+
+      </div>
+
+    </div>
+  `;
+
+  window.currentProduct = product;
+
 })
 .catch(error => {
-    document.getElementById("productName").textContent =
-        "Unable to Load Product";
-    console.error(error);
+  document.getElementById("productDetails").innerHTML =
+    "<h2>Unable to Load Product</h2>";
+
+  console.error(error);
 });
 
 function buyProduct() {
-    if (!currentProduct) {
-        alert("Product information is not available.");
-        return;
-    }
-
-    alert(
-        "You selected " + currentProduct.name +
-        " for ₱" + currentProduct.price +
-        ". Secure checkout is coming soon!"
-    );
+  alert("Online payment and automatic delivery are not yet connected.");
 }
 </script>
 
