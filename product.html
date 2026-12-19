@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Product Details | BellePixels</title>
+
+<style>
+:root {
+    --sage: #C5DDB0;
+    --peach: #F3DCC8;
+    --terracotta: #B87552;
+    --cream: #FAF7F0;
+    --dark: #394536;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+header {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+    border-bottom: 1px solid #e5e1d8;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--terracotta);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: var(--terracotta);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    margin-bottom: 35px;
+    color: #777;
+}
+
+.breadcrumb a {
+    color: var(--terracotta);
+    text-decoration: none;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.preview {
+    background: var(--sage);
+    padding: 35px;
+    border-radius: 20px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 330px;
+    min-height: 340px;
+    padding: 35px 25px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px #66745522;
+    text-align: center;
+}
+
+.preview-card h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 20px 0;
+    color: var(--dark);
+}
+
+.preview-card p {
+    font-size: 13px;
+    color: #777;
+}
+
+.preview-decoration {
+    width: 70px;
+    height: 70px;
+    background: var(--peach);
+    border-radius: 50%;
+    margin: 20px auto;
+}
+
+.preview-lines {
+    margin-top: 30px;
+}
+
+.preview-lines div {
+    height: 8px;
+    background: #e7e8df;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.product-info .category {
+    color: var(--terracotta);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.product-info h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--terracotta);
+    margin-bottom: 25px;
+}
+
+.buy-button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buy-button:hover {
+    background: var(--terracotta);
+    transform: translateY(-2px);
+}
+
+.note {
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.included {
+    margin-top: 70px;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 20px;
+}
+
+.included h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.included ul {
+    list-style: none;
+}
+
+.included li {
+    margin: 15px 0;
+    color: #666;
+}
+
+.included li::before {
+    content: "✓";
+    color: var(--terracotta);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 35px;
+    color: var(--terracotta);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+    background: var(--sage);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav a {
+        margin-left: 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .preview {
+        min-height: 320px;
+        padding: 20px;
+    }
+
+    .preview-card {
+        min-height: 280px;
+    }
+
+    .product-info h1 {
+        font-size: 34px;
+    }
+
+    .included {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        Belle<span>Pixels</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#shop">Shop</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> /
+        <a href="index.html#shop">Shop</a> /
+        Product Details
+    </div>
+
+    <section class="product-layout">
+
+        <div class="preview">
+            <div class="preview-card">
+                <p>BELLEPIXELS DIGITAL COLLECTION</p>
+
+                <div class="preview-decoration"></div>
+
+                <h2 id="preview-title">Business Planner</h2>
+
+                <p>Organize your ideas.<br>Make your goals happen.</p>
+
+                <div class="preview-lines">
+                    <div></div>
+                    <div></div>
+                    <div style="width:70%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-info">
+
+            <p class="category" id="category">Digital Template</p>
+
+            <h1 id="product-title">Business Planner</h1>
+
+            <p class="description" id="description">
+                A beautifully designed planner to help you organize
+                your business, manage your tasks, and plan your goals.
+            </p>
+
+            <div class="price" id="price">₱199</div>
+
+            <button class="buy-button" onclick="purchaseMessage()">
+                Buy Now
+            </button>
+
+            <p class="note">
+                Digital product · No physical item will be shipped
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="included">
+
+        <h2>What's Included?</h2>
+
+        <ul>
+            <li>Beautifully designed digital template</li>
+            <li>Easy-to-use layout</li>
+            <li>Organized sections for everyday use</li>
+            <li>Digital access after purchase setup</li>
+            <li>Made with care by BellePixels</li>
+        </ul>
+
+    </section>
+
+    <a href="index.html" class="back-button">
+        ← Back to Shop
+    </a>
+
+</main>
+
+<footer>
+    © 2026 BellePixels. Beautiful Designs, Made for You.
+</footer>
+
+<script>
+const products = {
+    business: {
+        name: "Business Planner",
+        category: "Business & Productivity",
+        price: "₱199",
+        description: "A beautifully designed planner to help you organize your business, manage your tasks, and plan your goals."
+    },
+
+    daily: {
+        name: "Daily Planner",
+        category: "Daily Planning",
+        price: "₱99",
+        description: "Plan your day with a clean and aesthetic layout for tasks, priorities, notes, and daily goals."
+    },
+
+    social: {
+        name: "Social Media Kit",
+        category: "Content Creation",
+        price: "₱149",
+        description: "Create a consistent and beautiful social media presence with stylish digital content templates."
+    },
+
+    study: {
+        name: "Study Planner",
+        category: "Study & Organization",
+        price: "₱99",
+        description: "Organize your school tasks, study schedules, deadlines, and goals in one aesthetic planner."
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const productID = params.get("id") || "business";
+const product = products[productID] || products.business;
+
+document.getElementById("product-title").textContent = product.name;
+document.getElementById("preview-title").textContent = product.name;
+document.getElementById("category").textContent = product.category;
+document.getElementById("price").textContent = product.price;
+document.getElementById("description").textContent = product.description;
+
+document.title = product.name + " | BellePixels";
+
+function purchaseMessage() {
+    alert("Thank you for choosing BellePixels! Online checkout and automatic digital delivery are still being set up. Please check back soon.");
+}
+</script>
+
+</body>
+</html>
