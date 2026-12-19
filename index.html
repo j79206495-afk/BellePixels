@@ -13,7 +13,6 @@
     --cream: #FFFDF7;
     --peach: #F6D7C3;
     --dark: #40382F;
-    --white: #FFFFFF;
 }
 
 * {
@@ -46,18 +45,18 @@ header {
 nav a {
     text-decoration: none;
     color: var(--dark);
-    margin-left: 22px;
+    margin-left: 20px;
     font-size: 14px;
 }
 
 .hero {
-    padding: 85px 20px;
     text-align: center;
+    padding: 85px 20px;
     background: var(--sage);
 }
 
 .hero h1 {
-    font-size: 44px;
+    font-size: 42px;
     margin-bottom: 20px;
 }
 
@@ -65,7 +64,6 @@ nav a {
     max-width: 600px;
     margin: auto;
     line-height: 1.7;
-    font-size: 16px;
 }
 
 .hero-btn {
@@ -159,7 +157,6 @@ nav a {
 
 .card-content h3 {
     margin-bottom: 10px;
-    font-size: 19px;
 }
 
 .card-content p {
@@ -257,7 +254,6 @@ footer {
 
 <header>
     <div class="logo">BellePixels</div>
-
     <nav>
         <a href="index.html">Home</a>
         <a href="#shop">Shop</a>
@@ -267,100 +263,27 @@ footer {
 
 <section class="hero">
     <h1>Plan Your Days Beautifully</h1>
-
     <p>
         Discover thoughtfully designed digital planners
         and templates to organize your life, studies,
         business, and everyday goals.
     </p>
-
     <a href="#shop" class="hero-btn">Explore Products</a>
 </section>
 
 <section class="section" id="shop">
-
     <h2 class="section-title">Our Digital Products</h2>
-
     <p class="section-subtitle">
         Simple tools for a more organized and inspired life.
     </p>
 
-    <div class="products">
-
-        <div class="card">
-            <div class="product-image">
-                <div class="cover">
-                    <small>BELLEPIXELS</small>
-                    <h3>Business Planner</h3>
-                    <span>Plan • Grow • Achieve</span>
-                </div>
-            </div>
-
-            <div class="card-content">
-                <h3>Business Planner</h3>
-                <p>Organize business goals, projects, and daily tasks.</p>
-                <div class="price">₱199</div>
-                <a href="product.html?id=business" class="details-btn">View Details</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="product-image">
-                <div class="cover">
-                    <small>BELLEPIXELS</small>
-                    <h3>Daily Planner</h3>
-                    <span>Make Today Count</span>
-                </div>
-            </div>
-
-            <div class="card-content">
-                <h3>Daily Planner</h3>
-                <p>Plan your day, track habits, and organize priorities.</p>
-                <div class="price">₱99</div>
-                <a href="product.html?id=daily" class="details-btn">View Details</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="product-image">
-                <div class="cover">
-                    <small>BELLEPIXELS</small>
-                    <h3>Social Media Kit</h3>
-                    <span>Create • Plan • Post</span>
-                </div>
-            </div>
-
-            <div class="card-content">
-                <h3>Social Media Kit</h3>
-                <p>Plan content and organize your social media workflow.</p>
-                <div class="price">₱149</div>
-                <a href="product.html?id=social" class="details-btn">View Details</a>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="product-image">
-                <div class="cover">
-                    <small>BELLEPIXELS</small>
-                    <h3>Study Planner</h3>
-                    <span>Study • Focus • Succeed</span>
-                </div>
-            </div>
-
-            <div class="card-content">
-                <h3>Study Planner</h3>
-                <p>Manage assignments, study sessions, and exam schedules.</p>
-                <div class="price">₱99</div>
-                <a href="product.html?id=study" class="details-btn">View Details</a>
-            </div>
-        </div>
-
+    <div class="products" id="productList">
+        <p>Loading products...</p>
     </div>
 </section>
 
 <section class="about" id="about">
     <h2>About BellePixels</h2>
-
     <p>
         BellePixels creates simple and beautiful digital
         products designed to help you stay organized,
@@ -372,8 +295,55 @@ footer {
     © 2026 BellePixels | Digital Products for Everyday Inspiration
 </footer>
 
+<script>
+fetch("products.json")
+.then(response => {
+    if (!response.ok) {
+        throw new Error("Could not load products");
+    }
+    return response.json();
+})
+.then(products => {
+    const list = document.getElementById("productList");
+    list.innerHTML = "";
+
+    products.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <div class="product-image">
+                <div class="cover">
+                    <small>BELLEPIXELS</small>
+                    <h3>${product.name}</h3>
+                    <span>${product.coverText}</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <h3>${product.name}</h3>
+                <p>${product.description}</p>
+                <div class="price">₱${product.price}</div>
+                <a href="product.html?id=${encodeURIComponent(product.id)}"
+                   class="details-btn">
+                   View Details
+                </a>
+            </div>
+        `;
+
+        list.appendChild(card);
+    });
+})
+.catch(error => {
+    document.getElementById("productList").innerHTML =
+        "<p>Products could not be loaded. Please try again later.</p>";
+    console.error(error);
+});
+</script>
+
 </body>
 </html>
+
 
 
 
