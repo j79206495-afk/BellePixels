@@ -4,248 +4,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BellePixels | Digital Products</title>
+
+<title>BellePixels | Digital Planners</title>
 
 <style>
-:root {
-    --sage: #C5DDB0;
-    --dark-sage: #78966B;
-    --cream: #FFFDF7;
-    --peach: #F6D7C3;
-    --dark: #40382F;
-}
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--cream);
-    color: var(--dark);
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f6f0;
+  color: #37483b;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 7%;
-    background: white;
-    border-bottom: 1px solid #eee;
+  background: #e4eadf;
+  padding: 22px;
+  text-align: center;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: var(--dark-sage);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #536c55;
+  font-weight: bold;
+}
+
+nav {
+  margin-top: 15px;
 }
 
 nav a {
-    text-decoration: none;
-    color: var(--dark);
-    margin-left: 20px;
-    font-size: 14px;
+  text-decoration: none;
+  color: #536c55;
+  margin: 0 12px;
 }
 
 .hero {
-    text-align: center;
-    padding: 85px 20px;
-    background: var(--sage);
+  padding: 65px 20px;
+  text-align: center;
+  background: #edf0e6;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  margin-bottom: 15px;
 }
 
 .hero p {
-    max-width: 600px;
-    margin: auto;
-    line-height: 1.7;
+  color: #667365;
+  max-width: 550px;
+  margin: auto;
+  line-height: 1.7;
 }
 
-.hero-btn {
-    display: inline-block;
-    margin-top: 28px;
-    background: var(--dark-sage);
-    color: white;
-    padding: 15px 30px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
+.shop {
+  padding: 45px 20px;
+  max-width: 1100px;
+  margin: auto;
 }
 
-.section {
-    padding: 65px 7%;
+.shop h2 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 32px;
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 15px;
-    font-size: 32px;
-}
-
-.section-subtitle {
-    text-align: center;
-    color: #776F65;
-    margin-bottom: 40px;
-}
-
-.products {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
+#productList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  margin-top: 35px;
 }
 
 .card {
-    background: white;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-    transition: 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.product-image {
-    height: 230px;
-    background: var(--sage);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #0000000c;
 }
 
 .cover {
-    background: var(--cream);
-    border: 2px solid white;
-    border-radius: 10px;
-    width: 160px;
-    height: 190px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  height: 270px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.cover small {
-    color: var(--dark-sage);
-    letter-spacing: 2px;
-    font-size: 10px;
+.cover-inner {
+  width: 100%;
+  height: 100%;
+  background: #f9f6ed;
+  border: 1px solid #d6ddce;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 4px 5px 8px #00000014;
 }
 
-.cover h3 {
-    font-size: 21px;
-    margin: 15px 0;
+.cover-inner small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #75816c;
 }
 
-.cover span {
-    font-size: 11px;
-    color: #776F65;
+.cover-inner h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #536c55;
+  margin: 20px 0;
 }
 
-.card-content {
-    padding: 22px;
+.cover-inner p {
+  font-size: 11px;
+  color: #798371;
+  letter-spacing: 1px;
 }
 
-.card-content h3 {
-    margin-bottom: 10px;
+.business {
+  background: #dce7d7;
 }
 
-.card-content p {
-    color: #776F65;
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 62px;
+.daily {
+  background: #e9e2d5;
+}
+
+.social {
+  background: #f0ddd6;
+}
+
+.study {
+  background: #d9e3e7;
+}
+
+.card-info {
+  padding: 20px;
+}
+
+.card-info h3 {
+  margin: 0 0 10px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #788074;
+  min-height: 65px;
 }
 
 .price {
-    font-size: 22px;
-    font-weight: bold;
-    color: var(--dark-sage);
-    margin: 18px 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #536c55;
+  margin: 15px 0;
 }
 
-.details-btn {
-    display: block;
-    background: var(--dark-sage);
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    padding: 13px;
-    border-radius: 9px;
-    font-weight: bold;
+.btn {
+  display: block;
+  text-align: center;
+  background: #647d62;
+  color: white;
+  padding: 13px;
+  border-radius: 7px;
+  text-decoration: none;
 }
 
-.details-btn:hover {
-    opacity: 0.85;
-}
-
-.about {
-    background: var(--peach);
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.about p {
-    max-width: 650px;
-    margin: 20px auto 0;
-    line-height: 1.8;
+.btn:hover {
+  background: #50664f;
 }
 
 footer {
-    text-align: center;
-    padding: 30px 15px;
-    background: var(--sage);
-    font-size: 13px;
-}
-
-@media(max-width: 950px) {
-    .products {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 600px) {
-    header {
-        padding: 18px 5%;
-    }
-
-    nav a {
-        margin-left: 10px;
-        font-size: 12px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .hero {
-        padding: 65px 20px;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .section {
-        padding: 45px 5%;
-    }
-
-    .products {
-        grid-template-columns: 1fr;
-    }
-
-    .product-image {
-        height: 250px;
-    }
+  text-align: center;
+  padding: 30px;
+  background: #e4eadf;
+  color: #687564;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -253,98 +193,89 @@ footer {
 <body>
 
 <header>
-    <div class="logo">BellePixels</div>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#about">About</a>
-    </nav>
+  <div class="logo">BellePixels</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#shop">Shop</a>
+  </nav>
 </header>
 
 <section class="hero">
-    <h1>Plan Your Days Beautifully</h1>
-    <p>
-        Discover thoughtfully designed digital planners
-        and templates to organize your life, studies,
-        business, and everyday goals.
-    </p>
-    <a href="#shop" class="hero-btn">Explore Products</a>
+  <h1>Plan Your Life Beautifully</h1>
+
+  <p>
+    Discover printable planners and digital tools
+    designed to bring organization, creativity,
+    and inspiration into your everyday life.
+  </p>
 </section>
 
-<section class="section" id="shop">
-    <h2 class="section-title">Our Digital Products</h2>
-    <p class="section-subtitle">
-        Simple tools for a more organized and inspired life.
-    </p>
+<section class="shop" id="shop">
+  <h2>Our Products</h2>
 
-    <div class="products" id="productList">
-        <p>Loading products...</p>
-    </div>
-</section>
-
-<section class="about" id="about">
-    <h2>About BellePixels</h2>
-    <p>
-        BellePixels creates simple and beautiful digital
-        products designed to help you stay organized,
-        plan smarter, and make every day more productive.
-    </p>
+  <div id="productList">
+    Loading products...
+  </div>
 </section>
 
 <footer>
-    © 2026 BellePixels | Digital Products for Everyday Inspiration
+  © 2026 BellePixels | Plan. Create. Inspire.
 </footer>
 
 <script>
 fetch("products.json")
 .then(response => {
-    if (!response.ok) {
-        throw new Error("Could not load products");
-    }
-    return response.json();
+  if (!response.ok) {
+    throw new Error("Unable to load products");
+  }
+  return response.json();
 })
 .then(products => {
-    const list = document.getElementById("productList");
-    list.innerHTML = "";
+  const list = document.getElementById("productList");
 
-    products.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "card";
+  list.innerHTML = "";
 
-        card.innerHTML = `
-            <div class="product-image">
-                <div class="cover">
-                    <small>BELLEPIXELS</small>
-                    <h3>${product.name}</h3>
-                    <span>${product.coverText}</span>
-                </div>
-            </div>
+  products.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "card";
 
-            <div class="card-content">
-                <h3>${product.name}</h3>
-                <p>${product.description}</p>
-                <div class="price">₱${product.price}</div>
-                <a href="product.html?id=${encodeURIComponent(product.id)}"
-                   class="details-btn">
-                   View Details
-                </a>
-            </div>
-        `;
+    card.innerHTML = `
+      <div class="cover ${product.id}">
+        <div class="cover-inner">
+          <small>BELLEPIXELS</small>
+          <h3>${product.cover}</h3>
+          <p>${product.label}</p>
+          <small>PRINTABLE DIGITAL PRODUCT</small>
+        </div>
+      </div>
 
-        list.appendChild(card);
-    });
+      <div class="card-info">
+        <h3>${product.name}</h3>
+
+        <div class="description">
+          ${product.description}
+        </div>
+
+        <div class="price">₱${product.price}</div>
+
+        <a class="btn"
+          href="product.html?id=${encodeURIComponent(product.id)}">
+          View Product
+        </a>
+      </div>
+    `;
+
+    list.appendChild(card);
+  });
 })
 .catch(error => {
-    document.getElementById("productList").innerHTML =
-        "<p>Products could not be loaded. Please try again later.</p>";
-    console.error(error);
+  document.getElementById("productList").innerHTML =
+    "<p>Unable to load products. Please refresh the page.</p>";
+
+  console.error(error);
 });
 </script>
 
 </body>
 </html>
-
-
-
-
-  
