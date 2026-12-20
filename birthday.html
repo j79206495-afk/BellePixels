@@ -103,14 +103,14 @@ header {
 
 .preview-card h2 {
     font-family: Georgia, serif;
-    font-size: 46px;
+    font-size: 42px;
     line-height: 1.2;
     color: #7C8D72;
     margin: 20px 0;
 }
 
-.birthday-icon {
-    font-size: 55px;
+.heart {
+    font-size: 45px;
     color: #D99C91;
 }
 
@@ -183,27 +183,6 @@ header {
     transform: translateY(-2px);
 }
 
-.copy-button {
-    display: block;
-    width: 100%;
-    text-align: center;
-    background: var(--peach);
-    color: #795F52;
-    border: none;
-    padding: 15px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: 0.3s;
-}
-
-.copy-button:hover {
-    background: #EBC4B2;
-    transform: translateY(-2px);
-}
-
 .note {
     font-size: 12px;
     color: #888;
@@ -255,7 +234,7 @@ footer {
     }
 
     .preview-card h2 {
-        font-size: 38px;
+        font-size: 35px;
     }
 }
 </style>
@@ -283,7 +262,7 @@ footer {
 
                 <h2>Happy<br>Birthday!</h2>
 
-                <div class="birthday-icon">♡</div>
+                <div class="heart">♡</div>
 
                 <p>
                     May your day be filled<br>
@@ -316,11 +295,10 @@ footer {
                 Buy Now
             </button>
 
-            <button class="copy-button" onclick="copyProductURL()">
-                Copy Product URL
-            </button>
-
             <p class="note">
+                <button class="buy-button" onclick="copyProductURL()" style="margin-top: 12px;">
+                    Copy Product URL
+                </button>
                 Digital product only. No physical item will be shipped.
             </p>
 
