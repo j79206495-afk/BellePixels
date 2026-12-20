@@ -293,11 +293,12 @@ footer {
             <button class="buy-button" onclick="buyNow()">
                 Buy Now
             </button>
-            <button class="buy-button" onclick="copyProductURL()" style="margin-top: 12px;">
-    Copy Product URL
-            </button>
+            
 
             <p class="note">
+                <button class="buy-button" onclick="copyProductURL()" style="margin-top: 12px;">
+    Copy Product URL
+                </button>
                 Digital product only. No physical item will be shipped.
             </p>
 
@@ -354,6 +355,15 @@ footer {
 function buyNow() {
     alert("Purchase and payment setup will be added soon.");
 }
+    function copyProductURL() {
+    navigator.clipboard.writeText(window.location.href)
+    .then(() => {
+        alert("Product URL copied successfully!");
+    })
+    .catch(() => {
+        alert("Please copy the URL from your browser address bar.");
+    });
+    }
 </script>
 
 </body>
