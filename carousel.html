@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Carousel Template | BellePixels</title>
+
+<style>
+:root {
+    --sage:#A8B8A0;
+    --sage-dark:#71836B;
+    --peach:#F3D5C6;
+    --cream:#FFF9F2;
+    --white:#FFFFFF;
+    --text:#514D48;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+header {
+    background: var(--sage);
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-top: 8px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: var(--white);
+    color: var(--sage-dark);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.preview {
+    flex: 1;
+}
+
+.preview-card {
+    background: var(--peach);
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 15px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.small-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--sage-dark);
+}
+
+.preview-card h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--sage-dark);
+    margin: 20px 0;
+}
+
+.heart {
+    font-size: 35px;
+    color: var(--sage-dark);
+}
+
+.preview-card p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.years {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    color: var(--sage-dark);
+}
+
+.details {
+    flex: 1;
+}
+
+.label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--sage-dark);
+}
+
+.details h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.description {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.price {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.buy-button {
+    display: inline-block;
+    background: var(--sage-dark);
+    color: var(--white);
+    border: none;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.buy-button:hover {
+    background: var(--sage);
+}
+
+.note {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.section {
+    margin-top: 45px;
+}
+
+.section h2 {
+    color: var(--sage-dark);
+    font-size: 24px;
+}
+
+.section ul {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.section li {
+    margin-bottom: 8px;
+}
+
+footer {
+    background: var(--sage);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+@media(max-width:750px) {
+    .product {
+        flex-direction: column;
+    }
+
+    .preview,
+    .details {
+        width: 100%;
+    }
+
+    .preview-card h2 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BellePixels</div>
+    <div class="subtitle">DIGITAL PLANNERS & CREATIVE TEMPLATES</div>
+    <a href="index.html" class="back-button">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="product">
+
+        <div class="preview">
+            <div class="preview-card">
+                <div class="small-title">YOUR FAVORITE MEMORIES</div>
+
+                <h2>Photo<br>Carousel</h2>
+
+                <div class="heart">♡</div>
+
+                <p>
+                    Every picture tells a story.<br>
+                    Keep your beautiful moments together.
+                </p>
+
+                <div class="years">MEMORIES THAT LAST</div>
+            </div>
+        </div>
+
+        <div class="details">
+            <div class="label">DIGITAL GIFT TEMPLATE</div>
+
+            <h1>Photo Carousel Template</h1>
+
+            <p class="description">
+                Turn your favorite photos into a beautiful digital
+                carousel with this elegant template. A creative way
+                to share special memories, meaningful moments,
+                and unforgettable experiences.
+            </p>
+
+            <div class="price">₱79.00</div>
+
+            <button class="buy-button" onclick="buyNow()">
+                Buy Now
+            </button>
+
+            <p class="note">
+                <button class="buy-button" onclick="copyProductURL()" style="margin-top: 12px;">
+Copy Product URL
+                </button>
+                Digital product only. No physical item will be shipped.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>What's Included?</h2>
+
+        <ul>
+            <li>Elegant photo carousel template design</li>
+            <li>Creative layout for your favorite pictures</li>
+            <li>Digital template for sharing special memories</li>
+            <li>Beautiful design for personal celebrations and occasions</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Keep Your Memories Beautiful</h2>
+
+        <p>
+            Present your favorite photos in a creative and meaningful
+            way. This photo carousel template helps turn your memories
+            into a beautiful digital presentation that you can share
+            with the people who matter most.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>How It Works</h2>
+
+        <ul>
+            <li>Choose the Photo Carousel Template.</li>
+            <li>Purchase the digital product.</li>
+            <li>Receive access to the template once purchasing is available.</li>
+            <li>Personalize your carousel and share your memories.</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 BellePixels | Made with creativity and love ♡
+</footer>
+
+<script>
+function buyNow() {
+    alert("Purchase and payment setup will be added soon.");
+}
+    function copyProductURL() {
+    navigator.clipboard.writeText(window.location.href)
+    .then(() => {
+        alert("Product URL copied successfully!");
+    })
+    .catch(() => {
+        alert("Please copy the URL from your browser address bar.");
+    });
+    }
+</script>
+
+</body>
+</html>
