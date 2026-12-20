@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Wedding Gift Template | BellePixels</title>
 
 <style>
@@ -19,192 +18,162 @@
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
     background: var(--cream);
     color: var(--text);
-    line-height: 1.6;
 }
 
 header {
     background: var(--sage);
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    text-align: center;
+    padding: 25px 15px;
 }
 
 .logo {
-    font-family: Georgia, serif;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
-    color: white;
+    color: var(--white);
 }
 
 .subtitle {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 2px;
-    color: white;
+    color: var(--white);
+    margin-top: 8px;
 }
 
 .back-button {
-    text-decoration: none;
-    color: white;
-    background: var(--sage-dark);
+    display: inline-block;
+    margin-top: 15px;
     padding: 10px 18px;
-    border-radius: 25px;
-    font-size: 13px;
+    background: var(--white);
+    color: var(--sage-dark);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
 }
 
 .container {
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 0 20px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
 }
 
 .product {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    display: flex;
     align-items: center;
+    gap: 40px;
 }
 
 .preview {
-    background: var(--peach);
-    padding: 25px;
-    border-radius: 20px;
+    flex: 1;
 }
 
 .preview-card {
-    background: #FFF9F2;
-    border: 2px solid white;
-    min-height: 420px;
-    border-radius: 12px;
+    background: var(--peach);
+    padding: 40px 25px;
+    text-align: center;
+    border-radius: 15px;
+    min-height: 350px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
 }
 
-.preview-card .small-title {
-    letter-spacing: 4px;
+.small-title {
     font-size: 12px;
+    letter-spacing: 3px;
     color: var(--sage-dark);
 }
 
 .preview-card h2 {
     font-family: Georgia, serif;
     font-size: 42px;
-    line-height: 1.2;
-    color: #7C8D72;
+    color: var(--sage-dark);
     margin: 20px 0;
 }
 
 .heart {
-    font-size: 45px;
-    color: #D99C91;
+    font-size: 35px;
+    color: var(--sage-dark);
 }
 
 .preview-card p {
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 16px;
-    margin-top: 15px;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
-.preview-card .years {
-    margin-top: 25px;
+.years {
     font-size: 12px;
     letter-spacing: 3px;
-    color: #A18B79;
+    margin-top: 20px;
+    color: var(--sage-dark);
 }
 
 .details {
-    padding: 10px;
+    flex: 1;
 }
 
 .label {
-    display: inline-block;
-    background: var(--peach);
-    color: #795F52;
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--sage-dark);
 }
 
 .details h1 {
-    font-family: Georgia, serif;
-    font-size: 36px;
-    line-height: 1.2;
-    margin-bottom: 18px;
+    font-size: 32px;
+    margin: 15px 0;
 }
 
 .description {
-    color: #77716A;
-    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
 .price {
-    font-size: 30px;
+    font-size: 25px;
     font-weight: bold;
-    color: var(--sage-dark);
-    margin-bottom: 20px;
+    margin: 20px 0;
 }
 
 .buy-button {
-    display: block;
-    width: 100%;
-    text-align: center;
+    display: inline-block;
     background: var(--sage-dark);
-    color: white;
-    text-decoration: none;
+    color: var(--white);
     border: none;
-    padding: 15px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
+    padding: 14px 25px;
+    border-radius: 25px;
+    font-size: 15px;
     cursor: pointer;
-    transition: 0.3s;
+    text-decoration: none;
 }
 
 .buy-button:hover {
-    background: #5E7058;
-    transform: translateY(-2px);
+    background: var(--sage);
 }
 
 .note {
-    font-size: 12px;
-    color: #888;
-    margin-top: 12px;
-    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
 }
 
 .section {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    margin-top: 35px;
+    margin-top: 45px;
 }
 
 .section h2 {
-    font-family: Georgia, serif;
     color: var(--sage-dark);
-    margin-bottom: 15px;
+    font-size: 24px;
 }
 
 .section ul {
-    padding-left: 22px;
+    padding-left: 20px;
+    line-height: 1.8;
 }
 
 .section li {
@@ -213,24 +182,20 @@ header {
 
 footer {
     background: var(--sage);
-    color: white;
+    color: var(--white);
     text-align: center;
-    padding: 25px;
-    margin-top: 50px;
+    padding: 20px;
     font-size: 13px;
 }
 
-@media (max-width: 750px) {
+@media(max-width:750px) {
     .product {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 
-    .details h1 {
-        font-size: 30px;
-    }
-
-    .preview-card {
-        min-height: 350px;
+    .preview,
+    .details {
+        width: 100%;
     }
 
     .preview-card h2 {
@@ -243,11 +208,8 @@ footer {
 <body>
 
 <header>
-    <div>
-        <div class="logo">BellePixels</div>
-        <div class="subtitle">DIGITAL PLANNERS & CREATIVE TEMPLATES</div>
-    </div>
-
+    <div class="logo">BellePixels</div>
+    <div class="subtitle">DIGITAL PLANNERS & CREATIVE TEMPLATES</div>
     <a href="index.html" class="back-button">← Back to Dashboard</a>
 </header>
 
@@ -257,7 +219,6 @@ footer {
 
         <div class="preview">
             <div class="preview-card">
-
                 <div class="small-title">A BEAUTIFUL BEGINNING</div>
 
                 <h2>Happy<br>Wedding</h2>
@@ -269,24 +230,19 @@ footer {
                     A lifetime of love begins today.
                 </p>
 
-                <div class="years">
-                    LOVE • FOREVER • ALWAYS
-                </div>
-
+                <div class="years">FOREVER & ALWAYS</div>
             </div>
         </div>
 
         <div class="details">
-
-            <span class="label">DIGITAL GIFT TEMPLATE</span>
+            <div class="label">DIGITAL GIFT TEMPLATE</div>
 
             <h1>Wedding Gift Template</h1>
 
             <p class="description">
-                Celebrate the beautiful beginning of a lifetime
-                together with this elegant wedding gift template.
-                A thoughtful digital design for sharing love,
-                happiness, and unforgettable wedding memories.
+                Celebrate the beautiful beginning of a lifetime together
+                with this elegant wedding gift template. A thoughtful
+                digital design for a special couple on their unforgettable day.
             </p>
 
             <div class="price">₱79.00</div>
@@ -294,57 +250,47 @@ footer {
             <button class="buy-button" onclick="buyNow()">
                 Buy Now
             </button>
-            
 
             <p class="note">
                 <button class="buy-button" onclick="copyProductURL()" style="margin-top: 12px;">
-    Copy Product URL
+Copy Product URL
                 </button>
                 Digital product only. No physical item will be shipped.
             </p>
-
         </div>
 
     </div>
 
     <div class="section">
-
         <h2>What's Included?</h2>
 
         <ul>
-            <li>Elegant wedding-themed design</li>
-            <li>Romantic and minimalist style</li>
-            <li>Digital wedding gift template</li>
-            <li>Suitable for wedding celebrations</li>
+            <li>Elegant wedding gift template design</li>
+            <li>Romantic wedding-themed digital layout</li>
+            <li>Thoughtful design for a newly married couple</li>
+            <li>Digital template for a memorable wedding celebration</li>
         </ul>
-
     </div>
 
     <div class="section">
-
-        <h2>Celebrate Their Love Story</h2>
+        <h2>Make Their Wedding Special</h2>
 
         <p>
-            A wedding marks the beginning of a beautiful
-            journey shared by two people. This wedding
-            template is designed to help you express your
-            warm wishes and celebrate a special couple
-            through a thoughtful digital gift.
+            Give a meaningful digital gift to celebrate love, commitment,
+            and the start of a wonderful life together. This wedding
+            template is designed to make a special day even more memorable.
         </p>
-
     </div>
 
     <div class="section">
-
         <h2>How It Works</h2>
 
         <ul>
-            <li>Choose your preferred digital template.</li>
-            <li>Purchase the product.</li>
-            <li>Receive your digital product after purchase confirmation.</li>
-            <li>Use it to create your special wedding gift.</li>
+            <li>Choose the Wedding Gift Template.</li>
+            <li>Purchase the digital product.</li>
+            <li>Receive access to the template once purchasing is available.</li>
+            <li>Personalize and use your template for a special celebration.</li>
         </ul>
-
     </div>
 
 </div>
