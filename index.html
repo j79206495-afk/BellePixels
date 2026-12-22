@@ -1,388 +1,308 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BellePixels | Digital Planners & Templates</title>
+<title>Photo Carousel Template | BellePixels</title>
 
-    <style>
-        :root {
-            --sage: #A8B8A0;
-            --sage-dark: #6F846B;
-            --cream: #F9F6EF;
-            --peach: #EBC9B8;
-            --white: #FFFFFF;
-            --text: #454C43;
-            --muted: #858B80;
-        }
+<style>
+:root {
+    --sage: #A8B8A0;
+    --sage-dark: #71836B;
+    --peach: #F3D5C6;
+    --cream: #FFF9F2;
+    --text: #514D48;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--cream);
-            color: var(--text);
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
 
-        /* HEADER */
+header {
+    background: var(--sage);
+    padding: 25px 20px;
+    text-align: center;
+}
 
-        header {
-            background: var(--white);
-            padding: 22px 7%;
-            border-bottom: 1px solid #E8E5DC;
-        }
+header h1 {
+    color: white;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
 
-        .brand {
-            font-size: 27px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: var(--sage-dark);
-        }
+header p {
+    color: white;
+    font-size: 13px;
+    margin-top: 5px;
+}
 
-        .brand-subtitle {
-            font-size: 10px;
-            letter-spacing: 3px;
-            margin-top: 5px;
-            color: var(--muted);
-        }
+.back-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: white;
+    color: var(--sage-dark);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 13px;
+}
 
-        /* WELCOME SECTION */
+.product-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
 
-        .welcome {
-            padding: 55px 7%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 35px;
-            background: var(--sage);
-            flex-wrap: wrap;
-        }
+.preview {
+    background: var(--peach);
+    border-radius: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
 
-        .logo {
-            width: 115px;
-            height: 115px;
-            background: var(--cream);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            font-weight: bold;
-            color: var(--sage-dark);
-            border: 5px solid rgba(255,255,255,0.5);
-        }
+.preview-card {
+    width: 100%;
+    background: var(--cream);
+    border-radius: 10px;
+    overflow: hidden;
+}
 
-        .welcome-text {
-            max-width: 500px;
-        }
+.preview-card img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
 
-        .welcome-text h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
-            color: white;
-        }
+.details {
+    padding: 10px;
+}
 
-        .welcome-text p {
-            line-height: 1.7;
-            color: white;
-            font-size: 15px;
-        }
+.label {
+    color: var(--sage-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        /* PRODUCT CATALOG DESIGN */
+.details h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
 
-        .catalog {
-            max-width: 1000px;
-            margin: 50px auto;
-            padding: 0 25px;
-        }
+.description {
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
 
-        .catalog-heading {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+.price {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--sage-dark);
+    margin: 20px 0;
+}
 
-        .catalog-heading h2 {
-            font-size: 27px;
-            color: var(--sage-dark);
-            margin-bottom: 10px;
-        }
+.buy-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: var(--sage-dark);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
 
-        .catalog-heading p {
-            color: var(--muted);
-            font-size: 14px;
-        }
+.copy-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: var(--sage-dark);
+    border: 1px solid var(--sage-dark);
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+}
 
-        .product-list {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
+.note {
+    text-align: center;
+    font-size: 12px;
+    color: #858B80;
+    margin-top: 15px;
+}
 
-        .product-card {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 18px;
-            background: var(--white);
-            border-radius: 14px;
-            border: 1px solid #E8E5DC;
-            text-decoration: none;
-            color: var(--text);
-            transition: 0.2s;
-        }
+.section {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
 
-        .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(80,90,70,0.08);
-        }
+.section h3 {
+    color: var(--sage-dark);
+    margin-bottom: 15px;
+}
 
-        .product-image {
-            width: 105px;
-            height: 125px;
-            flex-shrink: 0;
-            border-radius: 10px;
-            background: var(--peach);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 10px;
-            color: var(--sage-dark);
-            font-weight: bold;
-            font-size: 13px;
-            overflow: hidden;
-        }
+.section p,
+.section li {
+    font-size: 15px;
+    line-height: 1.8;
+}
 
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 10px;
-        }
+.section ul {
+    padding-left: 20px;
+}
 
-        .product-info {
-            flex: 1;
-        }
+footer {
+    background: var(--sage);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    margin-top: 40px;
+}
 
-        .product-info h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
+@media (max-width: 750px) {
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 20px auto;
+    }
 
-        .product-info p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.5;
-        }
+    .details h2 {
+        font-size: 26px;
+    }
 
-        .product-label {
-            display: inline-block;
-            margin-top: 10px;
-            font-size: 10px;
-            letter-spacing: 1px;
-            color: var(--sage-dark);
-            background: #EDF1E9;
-            padding: 6px 9px;
-            border-radius: 20px;
-        }
-
-        .product-price {
-            background: var(--sage-dark);
-            color: white;
-            padding: 12px 17px;
-            border-radius: 10px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        /* FOOTER */
-
-        footer {
-            text-align: center;
-            padding: 30px 15px;
-            background: var(--white);
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 50px;
-        }
-
-        /* MOBILE DESIGN */
-
-        @media (max-width: 600px) {
-
-            header {
-                text-align: center;
-            }
-
-            .welcome {
-                text-align: center;
-                padding: 40px 20px;
-                gap: 20px;
-            }
-
-            .welcome-text h1 {
-                font-size: 26px;
-            }
-
-            .product-card {
-                gap: 12px;
-                padding: 12px;
-            }
-
-            .product-image {
-                width: 80px;
-                height: 105px;
-                font-size: 11px;
-            }
-
-            .product-info h3 {
-                font-size: 15px;
-            }
-
-            .product-info p {
-                font-size: 11px;
-            }
-
-            .product-price {
-                font-size: 12px;
-                padding: 9px 10px;
-            }
-        }
-    </style>
+    .section {
+        margin: 20px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="brand">BellePixels</div>
-        <div class="brand-subtitle">
-            DIGITAL PLANNERS & CREATIVE TEMPLATES
+<header>
+    <h1>BellePixels</h1>
+    <p>Beautiful Digital Templates for Your Special Moments</p>
+
+    <a href="index.html" class="back-button">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<div class="product-container">
+
+    <div class="preview">
+        <div class="preview-card">
+            <img src="./carousel-preview.jpeg"
+                 alt="BellePixels Christmas Photo Carousel Template">
         </div>
-    </header>
-
-    <section class="welcome">
-
-        <div class="logo">BP</div>
-
-        <div class="welcome-text">
-            <h1>Welcome to BellePixels</h1>
-
-            <p>
-                Discover thoughtfully designed digital planners and creative
-                templates to help you organize your goals, simplify your tasks,
-                and make every day more productive.
-            </p>
-        </div>
-
-    </section>
-
-    <main class="catalog">
-
-        <div class="catalog-heading">
-            <h2>Our Digital Products</h2>
-
-            <p>
-                Explore our collection and find the perfect planner for you.
-            </p>
-        </div>
-
-        <!-- PRODUCT CATALOG -->
-
-        <div class="product-list">
-
-            <a href="anniversary.html" class="product-card">
-                <div class="product-image">ANNIVERSARY</div>
-
-                <div class="product-info">
-                    <h3>Anniversary Gift Template</h3>
-                    <p>A thoughtful and elegant template for celebrating a special anniversary.</p>
-                    <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-                </div>
-
-                <div class="product-price">View</div>
-            </a>
-
-            <a href="birthday.html" class="product-card">
-                <div class="product-image">BIRTHDAY</div>
-
-                <div class="product-info">
-                    <h3>Birthday Gift Template</h3>
-                    <p>Create a personalized and memorable birthday gift.</p>
-                    <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-                </div>
-
-                <div class="product-price">View</div>
-            </a>
-
-            <a href="graduation.html" class="product-card">
-                <div class="product-image">GRADUATION</div>
-
-                <div class="product-info">
-                    <h3>Graduation Gift Template</h3>
-                    <p>Celebrate achievements with a meaningful graduation gift.</p>
-                    <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-                </div>
-
-                <div class="product-price">View</div>
-            </a>
-
-            <a href="wedding.html" class="product-card">
-                <div class="product-image">WEDDING</div>
-
-                <div class="product-info">
-                    <h3>Wedding Gift Template</h3>
-                    <p>A beautiful and thoughtful template for a special wedding gift.</p>
-                    <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-                </div>
-
-                <div class="product-price">View</div>
-            </a>
-
-            <a href="carousel.html" class="product-card">
-
-                <div class="product-image">
-                    <a href="carousel.html" class="product-card">
-
-    <div class="product-image">
-        <img src="carousel-preview.jpeg" alt="Photo Carousel Template">
     </div>
 
-    <div class="product-info">
-        <h3>Photo Carousel Template</h3>
-        <p>Arrange your favorite photos into a creative carousel design.</p>
-        <span class="product-label">DIGITAL TEMPLATE</span>
+    <div class="details">
+
+        <div class="label">DIGITAL GIFT TEMPLATE</div>
+
+        <h2>Photo Carousel Template</h2>
+
+        <p class="description">
+            Arrange your favorite photos into a creative carousel design.
+            Perfect for sharing special memories, celebrations,
+            and meaningful moments with the people you love.
+        </p>
+
+        <div class="price">₱59.00</div>
+
+        <button class="buy-button" onclick="buyNow()">
+            Buy Now
+        </button>
+
+        <button class="copy-button" onclick="copyProductURL()">
+            Copy Product URL
+        </button>
+
+        <p class="note">
+            Digital product only. No physical item will be shipped.
+        </p>
+
     </div>
 
-    <div class="product-price">View</div>
+</div>
 
-                    </a>
-                </div>
+<div class="section">
+    <h3>What's Included</h3>
 
-                <div class="product-info">
-                    <h3>Photo Carousel Template</h3>
-                    <p>Arrange your favorite photos into a creative carousel design.</p>
-                    <span class="product-label">DIGITAL TEMPLATE</span>
-                </div>
+    <ul>
+        <li>Photo Carousel Digital Template</li>
+        <li>Creative photo arrangement design</li>
+        <li>Template for sharing your favorite memories</li>
+        <li>Digital product access after purchase</li>
+    </ul>
+</div>
 
-                <div class="product-price">View</div>
+<div class="section">
+    <h3>Make Your Memories Special</h3>
 
-            </a>
+    <p>
+        Turn your favorite pictures into a beautiful visual story.
+        This Photo Carousel Template is designed to help you
+        showcase memorable moments in a creative and meaningful way.
+    </p>
+</div>
 
-        </div>
+<div class="section">
+    <h3>How It Works</h3>
 
-    </main>
+    <p>
+        1. Purchase your digital template.<br>
+        2. Receive access to your product.<br>
+        3. Add your favorite photos and personalize your design.<br>
+        4. Share your finished carousel with friends and family.
+    </p>
+</div>
 
-    <footer>
-        © 2026 BellePixels. All rights reserved.
-        <br><br>
-        Plan beautifully. Create purposefully.
-    </footer>
+<footer>
+    © 2026 BellePixels | Beautiful Moments, Beautiful Designs
+</footer>
+
+<script>
+function buyNow() {
+    alert("Purchase and payment setup coming soon!");
+}
+
+function copyProductURL() {
+    navigator.clipboard.writeText(window.location.href)
+        .then(() => {
+            alert("Product URL copied successfully!");
+        })
+        .catch(() => {
+            alert("Please copy the product URL from your browser.");
+        });
+}
+</script>
 
 </body>
 </html>
