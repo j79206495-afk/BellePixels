@@ -73,20 +73,83 @@ header p {
     overflow: hidden;
 }
 
-.preview-card {
+/* Swipeable Gallery */
+
+.gallery {
     width: 100%;
     background: var(--cream);
     border-radius: 10px;
     overflow: hidden;
 }
 
-.preview-card img {
+.gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-track img {
+    flex: 0 0 100%;
     width: 100%;
     height: auto;
-    max-height: none;
     object-fit: contain;
     display: block;
+    scroll-snap-align: center;
     border-radius: 10px;
+}
+
+/* Gallery Navigation */
+
+.gallery-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0 5px;
+}
+
+.gallery-navigation button {
+    background: var(--sage-dark);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.gallery-dots span {
+    width: 8px;
+    height: 8px;
+    background: #C7C7C7;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.gallery-dots span.active {
+    background: var(--sage-dark);
+    transform: scale(1.2);
+}
+
+.gallery-caption {
+    text-align: center;
+    font-size: 12px;
+    color: var(--sage-dark);
+    margin-top: 10px;
 }
 
 .details {
@@ -216,10 +279,50 @@ footer {
 <div class="product-container">
 
     <div class="preview">
-        <div class="preview-card">
-            <img src="carousel-preview.jpg?v=2"
-                 alt="BellePixels Christmas Photo Carousel Template">
+
+        <div class="gallery">
+
+            <div class="gallery-track" id="galleryTrack">
+
+                <img src="carousel-1.jpg"
+                     alt="Christmas Carousel Gallery Photo 1">
+
+                <img src="carousel-2.jpg"
+                     alt="Christmas Carousel Gallery Photo 2">
+
+                <img src="carousel-3.jpg"
+                     alt="Christmas Carousel Gallery Photo 3">
+
+                <img src="carousel-4.jpg"
+                     alt="Christmas Carousel Gallery Photo 4">
+
+            </div>
+
         </div>
+
+        <div class="gallery-navigation">
+
+            <button onclick="moveGallery(-1)" aria-label="Previous photo">
+                ‹
+            </button>
+
+            <div class="gallery-dots" id="galleryDots">
+                <span class="active" onclick="goToPhoto(0)"></span>
+                <span onclick="goToPhoto(1)"></span>
+                <span onclick="goToPhoto(2)"></span>
+                <span onclick="goToPhoto(3)"></span>
+            </div>
+
+            <button onclick="moveGallery(1)" aria-label="Next photo">
+                ›
+            </button>
+
+        </div>
+
+        <p class="gallery-caption">
+            Swipe to explore the template
+        </p>
+
     </div>
 
     <div class="details">
@@ -289,6 +392,80 @@ footer {
 </footer>
 
 <script>
+
+const galleryTrack = document.getElementById("galleryTrack");
+const galleryDots = document.querySelectorAll("#galleryDots span");
+
+let currentPhoto = 0;
+
+function goToPhoto(index) {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    if (index < 0 || index >= photos.length) {
+        return;
+    }
+
+    currentPhoto = index;
+
+    galleryTrack.scrollTo({
+        left: photos[index].offsetLeft,
+        behavior: "smooth"
+    });
+
+    updateDots();
+}
+
+function moveGallery(direction) {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    currentPhoto += direction;
+
+    if (currentPhoto >= photos.length) {
+        currentPhoto = 0;
+    }
+
+    if (currentPhoto < 0) {
+        currentPhoto = photos.length - 1;
+    }
+
+    goToPhoto(currentPhoto);
+}
+
+function updateDots() {
+
+    galleryDots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentPhoto);
+    });
+
+}
+
+galleryTrack.addEventListener("scroll", () => {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    let closest = 0;
+    let smallestDistance = Infinity;
+
+    photos.forEach((photo, index) => {
+
+        const distance = Math.abs(
+            photo.offsetLeft - galleryTrack.scrollLeft
+        );
+
+        if (distance < smallestDistance) {
+            smallestDistance = distance;
+            closest = index;
+        }
+
+    });
+
+    currentPhoto = closest;
+    updateDots();
+
+});
+
 function buyNow() {
     alert("Purchase and payment setup coming soon!");
 }
@@ -302,6 +479,7 @@ function copyProductURL() {
             alert("Please copy the product URL from your browser.");
         });
 }
+
 </script>
 
 </body>
