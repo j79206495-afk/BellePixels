@@ -11,11 +11,9 @@
 :root {
     --sage: #A8B8A0;
     --sage-dark: #71836B;
-    --cream: #F9F6EF;
-    --peach: #EBC9B8;
-    --white: #FFFFFF;
-    --text: #454C43;
-    --muted: #858B80;
+    --peach: #F3D5C6;
+    --cream: #FFF9F2;
+    --text: #514D48;
 }
 
 * {
@@ -30,64 +28,57 @@ body {
     color: var(--text);
 }
 
-/* HEADER */
-
 header {
-    background: white;
-    padding: 20px 25px;
+    background: var(--sage);
+    padding: 25px 20px;
+    text-align: center;
 }
 
-.brand {
-    color: var(--sage-dark);
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 2px;
+header h1 {
+    color: white;
+    font-size: 28px;
+    letter-spacing: 1px;
 }
 
-.tagline {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: var(--muted);
-    margin-top: 6px;
+header p {
+    color: white;
+    font-size: 13px;
+    margin-top: 5px;
 }
 
-/* MAIN */
-
-.container {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.back-link {
+.back-button {
     display: inline-block;
-    margin-bottom: 20px;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: white;
     color: var(--sage-dark);
     text-decoration: none;
+    border-radius: 20px;
     font-size: 13px;
-    font-weight: bold;
 }
-
-/* PRODUCT */
 
 .product-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 30px;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #E8E5DC;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
 }
 
-/* GALLERY */
+.preview {
+    background: var(--peach);
+    border-radius: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
 
 .gallery {
-    min-width: 0;
-}
-
-.gallery-wrapper {
-    position: relative;
+    width: 100%;
+    background: var(--cream);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 .gallery-track {
@@ -95,9 +86,8 @@ header {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    border-radius: 12px;
-    background: #F0EEE8;
 }
 
 .gallery-track::-webkit-scrollbar {
@@ -107,201 +97,169 @@ header {
 .gallery-track img {
     flex: 0 0 100%;
     width: 100%;
-    height: 450px;
+    height: auto;
     object-fit: contain;
-    scroll-snap-align: center;
     display: block;
+    scroll-snap-align: center;
+    border-radius: 10px;
 }
 
-/* GALLERY ARROWS */
-
-.gallery-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.9);
-    color: var(--sage-dark);
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+.gallery-navigation {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0 5px;
 }
 
-.gallery-arrow.prev {
-    left: 10px;
-}
-
-.gallery-arrow.next {
-    right: 10px;
-}
-
-.gallery-arrow:hover {
+.gallery-navigation button {
     background: var(--sage-dark);
     color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
 }
-
-/* GALLERY DOTS */
 
 .gallery-dots {
     display: flex;
     justify-content: center;
-    gap: 9px;
-    margin-top: 15px;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 220px;
 }
 
-.dot {
-    width: 9px;
-    height: 9px;
+.gallery-dots span {
+    width: 8px;
+    height: 8px;
+    background: #C7C7C7;
     border-radius: 50%;
-    border: none;
-    background: #D6D9D0;
     cursor: pointer;
 }
 
-.dot.active {
+.gallery-dots span.active {
     background: var(--sage-dark);
+    transform: scale(1.2);
 }
 
-/* PRODUCT INFO */
-
-.product-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.product-label {
+.gallery-caption {
+    text-align: center;
+    font-size: 12px;
     color: var(--sage-dark);
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-weight: bold;
-    margin-bottom: 12px;
+    margin-top: 10px;
 }
 
-.product-info h1 {
-    font-size: 27px;
-    margin-bottom: 12px;
+.details {
+    padding: 10px;
+}
+
+.label {
+    color: var(--sage-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.details h2 {
+    font-size: 30px;
+    margin: 15px 0;
 }
 
 .description {
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--muted);
+    line-height: 1.7;
+    font-size: 15px;
     margin-bottom: 20px;
 }
 
 .price {
-    font-size: 30px;
-    color: var(--sage-dark);
+    font-size: 28px;
     font-weight: bold;
-    margin-bottom: 20px;
+    color: var(--sage-dark);
+    margin: 20px 0;
 }
 
 .buy-button {
     display: block;
-    text-align: center;
+    width: 100%;
+    padding: 15px;
     background: var(--sage-dark);
     color: white;
+    text-align: center;
     text-decoration: none;
-    padding: 15px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
     margin-bottom: 12px;
 }
 
-.buy-button:hover {
-    background: #5F735B;
-}
-
 .copy-button {
-    background: var(--peach);
-    color: var(--text);
-    border: none;
-    padding: 13px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: bold;
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: var(--sage-dark);
+    border: 1px solid var(--sage-dark);
+    border-radius: 30px;
+    font-size: 15px;
     cursor: pointer;
 }
 
-/* DETAILS */
-
-.details {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-top: 25px;
-    border: 1px solid #E8E5DC;
+.note {
+    text-align: center;
+    font-size: 12px;
+    color: #858B80;
+    margin-top: 15px;
 }
 
-.details h2 {
-    font-size: 18px;
+.section {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
+
+.section h3 {
     color: var(--sage-dark);
     margin-bottom: 15px;
 }
 
-.details p,
-.details li {
-    color: var(--muted);
-    font-size: 13px;
+.section p,
+.section li {
+    font-size: 15px;
     line-height: 1.8;
 }
 
-.details ul {
+.section ul {
     padding-left: 20px;
 }
 
-/* FOOTER */
-
 footer {
-    background: white;
+    background: var(--sage);
+    color: white;
     text-align: center;
-    padding: 25px 15px;
+    padding: 25px;
+    font-size: 13px;
     margin-top: 40px;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 2;
 }
 
-/* MOBILE */
-
-@media (max-width: 700px) {
-
-    .container {
-        margin: 25px auto;
-        padding: 0 15px;
-    }
-
+@media (max-width: 750px) {
     .product-container {
         grid-template-columns: 1fr;
-        padding: 15px;
         gap: 25px;
+        margin: 20px auto;
     }
 
-    .gallery-track img {
-        height: 350px;
+    .details h2 {
+        font-size: 26px;
     }
 
-    .gallery-arrow {
-        width: 35px;
-        height: 35px;
-        font-size: 17px;
-    }
-
-    .product-info h1 {
-        font-size: 23px;
-    }
-
-    .price {
-        font-size: 27px;
+    .section {
+        margin: 20px;
     }
 }
 </style>
@@ -309,219 +267,224 @@ footer {
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-    <div class="brand">BellePixels</div>
-    <div class="tagline">CREATIVE DIGITAL TEMPLATES</div>
+    <h1>BellePixels</h1>
+    <p>Beautiful Digital Templates for Your Special Moments</p>
+
+    <a href="index.html" class="back-button">
+        ← Back to Dashboard
+    </a>
 </header>
 
-<main class="container">
+<div class="product-container">
 
-    <a href="index.html" class="back-link">
-        ← Back to Products
-    </a>
+    <!-- IMAGE PREVIEW -->
 
-    <section class="product-container">
-
-        <!-- IMAGE GALLERY -->
+    <div class="preview">
 
         <div class="gallery">
 
-            <div class="gallery-wrapper">
+            <div class="gallery-track" id="galleryTrack">
 
-                <button class="gallery-arrow prev"
-                        onclick="changeSlide(-1)"
-                        aria-label="Previous photo">
-                    &#10094;
-                </button>
-
-                <div class="gallery-track" id="galleryTrack">
-
-                    <img src="cinematic-1.jpg"
-                         alt="Cinematic Theme Preview 1">
-
-                    <img src="cinematic-2.jpg"
-                         alt="Cinematic Theme Preview 2">
-
-                    <img src="cinematic-3.jpg"
-                         alt="Cinematic Theme Preview 3">
-
-                    <img src="cinematic-4.jpg"
-                         alt="Cinematic Theme Preview 4">
-
-                </div>
-
-                <button class="gallery-arrow next"
-                        onclick="changeSlide(1)"
-                        aria-label="Next photo">
-                    &#10095;
-                </button>
-
-            </div>
-
-            <div class="gallery-dots">
-
-                <button class="dot active"
-                        onclick="goToSlide(0)"
-                        aria-label="Photo 1"></button>
-
-                <button class="dot"
-                        onclick="goToSlide(1)"
-                        aria-label="Photo 2"></button>
-
-                <button class="dot"
-                        onclick="goToSlide(2)"
-                        aria-label="Photo 3"></button>
-
-                <button class="dot"
-                        onclick="goToSlide(3)"
-                        aria-label="Photo 4"></button>
+                <img src="cinematic-1.jpg" alt="Cinematic Preview 1">
+                <img src="cinematic-2.jpg" alt="Cinematic Preview 2">
+                <img src="cinematic-3.jpg" alt="Cinematic Preview 3">
+                <img src="cinematic-4.jpg" alt="Cinematic Preview 4">
 
             </div>
 
         </div>
 
-        <!-- PRODUCT INFORMATION -->
+        <!-- GALLERY NAVIGATION -->
 
-        <div class="product-info">
+        <div class="gallery-navigation">
 
-            <div class="product-label">
-                CINEMATIC DIGITAL TEMPLATE
+            <button onclick="moveGallery(-1)" aria-label="Previous photo">
+                ‹
+            </button>
+
+            <div class="gallery-dots" id="galleryDots">
+
+                <span class="active" onclick="goToPhoto(0)"></span>
+                <span onclick="goToPhoto(1)"></span>
+                <span onclick="goToPhoto(2)"></span>
+                <span onclick="goToPhoto(3)"></span>
+
             </div>
 
-            <h1>Cinematic Theme</h1>
-
-            <p class="description">
-                Give your photos and memories a cinematic look
-                with a creative and stylish template.
-                Make every moment feel like a scene from your
-                own movie.
-            </p>
-
-            <div class="price">₱59.00</div>
-
-            <a href="checkout.html?product=Cinematic%20Theme&price=59"
-               class="buy-button">
-                Buy Now
-            </a>
-
-            <button class="copy-button" onclick="copyProductURL()">
-                Copy Product URL
+            <button onclick="moveGallery(1)" aria-label="Next photo">
+                ›
             </button>
 
         </div>
 
-    </section>
-
-    <!-- WHAT'S INCLUDED -->
-
-    <section class="details">
-
-        <h2>What's Included</h2>
-
-        <ul>
-            <li>Cinematic Theme digital template</li>
-            <li>4 cinematic preview photos</li>
-            <li>Creative and stylish design</li>
-            <li>Digital product access</li>
-        </ul>
-
-    </section>
-
-    <!-- DESCRIPTION -->
-
-    <section class="details">
-
-        <h2>Make Your Memories Special</h2>
-
-        <p>
-            Turn your favorite moments into something memorable
-            with a cinematic-inspired design. Create beautiful
-            memories and give your photos a unique visual style.
+        <p class="gallery-caption">
+            Swipe to explore all 4 photos
         </p>
 
-    </section>
+    </div>
 
-    <!-- HOW IT WORKS -->
+    <!-- PRODUCT DETAILS -->
 
-    <section class="details">
+    <div class="details">
 
-        <h2>How It Works</h2>
+        <div class="label">CINEMATIC DIGITAL TEMPLATE</div>
 
-        <ul>
-            <li>Browse the Cinematic Theme previews.</li>
-            <li>Click Buy Now to proceed to checkout.</li>
-            <li>Complete the order information.</li>
-            <li>Receive your digital product details.</li>
-        </ul>
+        <h2>Cinematic Theme</h2>
 
-    </section>
+        <p class="description">
+            Give your photos and memories a cinematic look
+            with a creative and stylish template.
+            Turn your favorite moments into a beautiful
+            visual experience inspired by the magic of cinema.
+        </p>
 
-</main>
+        <div class="price">₱59.00</div>
+
+        <button class="buy-button" onclick="buyNow()">
+            Buy Now
+        </button>
+
+        <button class="copy-button" onclick="copyProductURL()">
+            Copy Product URL
+        </button>
+
+        <p class="note">
+            Digital product only. No physical item will be shipped.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- WHAT'S INCLUDED -->
+
+<div class="section">
+
+    <h3>What's Included</h3>
+
+    <ul>
+        <li>Cinematic Theme Digital Template</li>
+        <li>4 cinematic photo pages or previews</li>
+        <li>Creative and stylish cinematic presentation</li>
+        <li>Digital product access after purchase</li>
+    </ul>
+
+</div>
+
+<!-- DESCRIPTION -->
+
+<div class="section">
+
+    <h3>Make Your Memories Special</h3>
+
+    <p>
+        Transform your favorite photos and memorable experiences
+        into a cinematic-inspired visual presentation.
+        Give every moment a unique style and make your memories
+        look like scenes from your own movie.
+    </p>
+
+</div>
+
+<!-- HOW IT WORKS -->
+
+<div class="section">
+
+    <h3>How It Works</h3>
+
+    <p>
+        1. Purchase your Cinematic Theme digital template.<br>
+        2. Receive access to your product.<br>
+        3. Add your favorite photos and personalize your design.<br>
+        4. Save and share your finished memories.
+    </p>
+
+</div>
 
 <footer>
-    © 2026 BellePixels. All rights reserved.
-    <br>
-    Create Beautifully. Celebrate Meaningfully.
+    © 2026 BellePixels | Beautiful Moments, Beautiful Designs
 </footer>
 
 <script>
 
-/* GALLERY */
-
 const galleryTrack = document.getElementById("galleryTrack");
-const dots = document.querySelectorAll(".dot");
+const galleryDots = document.querySelectorAll("#galleryDots span");
 
-function goToSlide(index) {
+let currentPhoto = 0;
 
-    const slideWidth = galleryTrack.clientWidth;
+function goToPhoto(index) {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    if (index < 0 || index >= photos.length) {
+        return;
+    }
+
+    currentPhoto = index;
 
     galleryTrack.scrollTo({
-        left: slideWidth * index,
+        left: photos[index].offsetLeft,
         behavior: "smooth"
     });
 
-    updateDots(index);
+    updateDots();
 }
 
-function updateDots(index) {
+function moveGallery(direction) {
 
-    dots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
+    const photos = galleryTrack.querySelectorAll("img");
+
+    currentPhoto += direction;
+
+    if (currentPhoto >= photos.length) {
+        currentPhoto = 0;
+    }
+
+    if (currentPhoto < 0) {
+        currentPhoto = photos.length - 1;
+    }
+
+    goToPhoto(currentPhoto);
+}
+
+function updateDots() {
+
+    galleryDots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentPhoto);
     });
 
 }
 
-/* LEFT AND RIGHT ARROWS */
-
-function changeSlide(direction) {
-
-    const currentIndex = Math.round(
-        galleryTrack.scrollLeft / galleryTrack.clientWidth
-    );
-
-    const nextIndex = Math.max(
-        0,
-        Math.min(3, currentIndex + direction)
-    );
-
-    goToSlide(nextIndex);
-}
-
-/* UPDATE DOTS WHEN SWIPING */
-
 galleryTrack.addEventListener("scroll", () => {
 
-    const index = Math.round(
-        galleryTrack.scrollLeft / galleryTrack.clientWidth
-    );
+    const photos = galleryTrack.querySelectorAll("img");
 
-    updateDots(index);
+    let closest = 0;
+    let smallestDistance = Infinity;
+
+    photos.forEach((photo, index) => {
+
+        const distance = Math.abs(
+            photo.offsetLeft - galleryTrack.scrollLeft
+        );
+
+        if (distance < smallestDistance) {
+            smallestDistance = distance;
+            closest = index;
+        }
+
+    });
+
+    currentPhoto = closest;
+    updateDots();
 
 });
 
-/* COPY PRODUCT URL */
+function buyNow() {
+    window.location.href =
+        "checkout.html?product=Cinematic%20Theme&price=59";
+}
 
 function copyProductURL() {
 
@@ -530,7 +493,7 @@ function copyProductURL() {
             alert("Product URL copied successfully!");
         })
         .catch(() => {
-            alert("Unable to copy URL. Please copy it from your browser.");
+            alert("Please copy the product URL from your browser.");
         });
 
 }
