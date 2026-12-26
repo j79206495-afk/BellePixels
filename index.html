@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BellePixels | Digital Templates</title>
+<title>BellePixels | Creative Digital Templates</title>
 
 <style>
 :root {
@@ -36,17 +37,18 @@ body {
     padding: 18px 25px;
 }
 
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--sage-dark);
+.logo img {
+    width: 170px;
+    max-width: 65%;
+    height: auto;
+    display: block;
 }
 
 .tagline {
     font-size: 9px;
     letter-spacing: 3px;
     color: var(--muted);
-    margin-top: 5px;
+    margin-top: 8px;
 }
 
 /* WELCOME */
@@ -65,13 +67,18 @@ body {
     height: 100px;
     border-radius: 50%;
     background: var(--cream);
-    color: var(--sage-dark);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
-    font-weight: bold;
     flex-shrink: 0;
+    overflow: hidden;
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
 }
 
 .welcome-text {
@@ -223,6 +230,15 @@ footer {
         padding: 15px 20px;
     }
 
+    .logo img {
+        width: 140px;
+    }
+
+    .tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
     .welcome {
         padding: 30px 20px;
         gap: 18px;
@@ -231,7 +247,6 @@ footer {
     .logo-circle {
         width: 75px;
         height: 75px;
-        font-size: 20px;
     }
 
     .welcome-text h1 {
@@ -294,8 +309,16 @@ footer {
 <!-- HEADER -->
 
 <header class="site-header">
-    <div class="logo">BellePixels</div>
-    <div class="tagline">DIGITAL PLANNERS & CREATIVE TEMPLATES</div>
+
+    <div class="logo">
+        <img src="bellepixels-logo.png"
+             alt="BellePixels Logo">
+    </div>
+
+    <div class="tagline">
+        CREATIVE DIGITAL TEMPLATES
+    </div>
+
 </header>
 
 <!-- WELCOME -->
@@ -303,17 +326,28 @@ footer {
 <section class="welcome">
 
     <div class="logo-circle">
-        BP
+        <img src="bellepixels-logo.jpg"
+             alt="BellePixels">
     </div>
 
     <div class="welcome-text">
+
         <h1>Welcome to BellePixels</h1>
 
         <p>
-            Discover thoughtfully designed digital planners and creative templates
-            to help you organize your goals, simplify your tasks,
-            and make every day more productive.
+            Welcome to BellePixels, your destination for beautiful
+            and creative digital templates.
+            <br><br>
+            We believe every celebration deserves a personal touch.
+            Our designs combine elegance, creativity, and simplicity
+            to help you create something truly special.
+            <br><br>
+            Discover designs that inspire, personalize, and make
+            every moment unforgettable.
+            <br><br>
+            <strong>Create Beautifully. Celebrate Meaningfully.</strong>
         </p>
+
     </div>
 
 </section>
@@ -323,115 +357,91 @@ footer {
 <section class="products-section">
 
     <div class="section-heading">
+
         <h2>Our Digital Products</h2>
-        <p>Explore our collection and find the perfect planner for you.</p>
+
+        <p>
+            Explore our collection and make every moment beautiful.
+        </p>
+
     </div>
 
-    <!-- ANNIVERSARY -->
-
-    <a href="anniversary.html" class="product-card">
-
-        <div class="product-image">
-            ANNIVERSARY
-        </div>
-
-        <div class="product-info">
-            <h3>Anniversary Gift Template</h3>
-
-            <p>
-                A thoughtful and elegant template for celebrating a special anniversary.
-            </p>
-
-            <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-        </div>
-
-        <div class="product-price">View</div>
-
-    </a>
-
-    <!-- BIRTHDAY -->
-
-    <a href="birthday.html" class="product-card">
-
-        <div class="product-image">
-            BIRTHDAY
-        </div>
-
-        <div class="product-info">
-            <h3>Birthday Gift Template</h3>
-
-            <p>
-                Create a personalized and memorable birthday gift.
-            </p>
-
-            <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-        </div>
-
-        <div class="product-price">View</div>
-
-    </a>
-
-    <!-- GRADUATION -->
-
-    <a href="graduation.html" class="product-card">
-
-        <div class="product-image">
-            GRADUATION
-        </div>
-
-        <div class="product-info">
-            <h3>Graduation Gift Template</h3>
-
-            <p>
-                Celebrate achievements with a meaningful graduation gift.
-            </p>
-
-            <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-        </div>
-
-        <div class="product-price">View</div>
-
-    </a>
-
-    <!-- WEDDING -->
-
-    <a href="wedding.html" class="product-card">
-
-        <div class="product-image">
-            WEDDING
-        </div>
-
-        <div class="product-info">
-            <h3>Wedding Gift Template</h3>
-
-            <p>
-                A beautiful and thoughtful template for a special wedding.
-            </p>
-
-            <span class="product-label">DIGITAL GIFT TEMPLATE</span>
-        </div>
-
-        <div class="product-price">View</div>
-
-    </a>
-
-    <!-- PHOTO CAROUSEL -->
+    <!-- CHRISTMAS THEME -->
 
     <a href="carousel.html" class="product-card">
 
         <div class="product-image">
             <img src="carousel-preview.jpg"
-                 alt="Christmas Photo Carousel Template">
+                 alt="Christmas Theme Template">
         </div>
 
         <div class="product-info">
-            <h3>Photo Carousel Template</h3>
+
+            <h3>Christmas Theme</h3>
 
             <p>
-                Arrange your favorite photos into a creative carousel design.
+                Celebrate the magic of Christmas with a beautiful
+                and creative festive design.
             </p>
 
-            <span class="product-label">DIGITAL GIFT TEMPLATE</span>
+            <span class="product-label">
+                CHRISTMAS DIGITAL TEMPLATE
+            </span>
+
+        </div>
+
+        <div class="product-price">View</div>
+
+    </a>
+
+    <!-- 2026 RECAP -->
+
+    <a href="recap.html" class="product-card">
+
+        <div class="product-image">
+            2026 RECAP
+        </div>
+
+        <div class="product-info">
+
+            <h3>2026 RECAP</h3>
+
+            <p>
+                Turn your favorite memories and unforgettable
+                moments of 2026 into a beautiful recap.
+            </p>
+
+            <span class="product-label">
+                DIGITAL MEMORY TEMPLATE
+            </span>
+
+        </div>
+
+        <div class="product-price">View</div>
+
+    </a>
+
+    <!-- CINEMATIC THEME -->
+
+    <a href="cinematic.html" class="product-card">
+
+        <div class="product-image">
+            CINEMATIC
+        </div>
+
+        <div class="product-info">
+
+            <h3>Cinematic Theme</h3>
+
+            <p>
+                Give your photos and memories a cinematic look
+                with a creative and stylish template.
+            </p>
+
+            <span class="product-label">
+                CINEMATIC DIGITAL TEMPLATE
+            </span>
+
         </div>
 
         <div class="product-price">View</div>
@@ -443,9 +453,13 @@ footer {
 <!-- FOOTER -->
 
 <footer>
+
     © 2026 BellePixels. All rights reserved.
+
     <br>
-    Plan beautifully. Create purposefully.
+
+    Create Beautifully. Celebrate Meaningfully.
+
 </footer>
 
 </body>
