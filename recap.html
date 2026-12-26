@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2026 Recap Template | BellePixels</title>
+
+<style>
+:root {
+    --sage: #A8B8A0;
+    --sage-dark: #71836B;
+    --peach: #F3D5C6;
+    --cream: #FFF9F2;
+    --text: #514D48;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+header {
+    background: var(--sage);
+    padding: 25px 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: white;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: white;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: white;
+    color: var(--sage-dark);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.product-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.preview {
+    background: var(--peach);
+    border-radius: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.gallery {
+    width: 100%;
+    background: var(--cream);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.gallery-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    scroll-snap-align: center;
+    border-radius: 10px;
+}
+
+.gallery-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0 5px;
+}
+
+.gallery-navigation button {
+    background: var(--sage-dark);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    max-width: 220px;
+}
+
+.gallery-dots span {
+    width: 8px;
+    height: 8px;
+    background: #C7C7C7;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.gallery-dots span.active {
+    background: var(--sage-dark);
+    transform: scale(1.2);
+}
+
+.gallery-caption {
+    text-align: center;
+    font-size: 12px;
+    color: var(--sage-dark);
+    margin-top: 10px;
+}
+
+.details {
+    padding: 10px;
+}
+
+.label {
+    color: var(--sage-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.details h2 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.description {
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--sage-dark);
+    margin: 20px 0;
+}
+
+.buy-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: var(--sage-dark);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.copy-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: var(--sage-dark);
+    border: 1px solid var(--sage-dark);
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.note {
+    text-align: center;
+    font-size: 12px;
+    color: #858B80;
+    margin-top: 15px;
+}
+
+.section {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+}
+
+.section h3 {
+    color: var(--sage-dark);
+    margin-bottom: 15px;
+}
+
+.section p,
+.section li {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.section ul {
+    padding-left: 20px;
+}
+
+footer {
+    background: var(--sage);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+@media (max-width: 750px) {
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 20px auto;
+    }
+
+    .details h2 {
+        font-size: 26px;
+    }
+
+    .section {
+        margin: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BellePixels</h1>
+    <p>Beautiful Digital Templates for Your Special Moments</p>
+
+    <a href="index.html" class="back-button">
+        ← Back to Dashboard
+    </a>
+</header>
+
+<div class="product-container">
+
+    <div class="preview">
+
+        <div class="gallery">
+
+            <div class="gallery-track" id="galleryTrack">
+                <img src="recap-1.jpg" alt="2026 Recap Preview 1">
+                <img src="recap-2.jpg" alt="2026 Recap Preview 2">
+                <img src="recap-3.jpg" alt="2026 Recap Preview 3">
+                <img src="recap-4.jpg" alt="2026 Recap Preview 4">
+                <img src="recap-5.jpg" alt="2026 Recap Preview 5">
+                <img src="recap-6.jpg" alt="2026 Recap Preview 6">
+                <img src="recap-7.jpg" alt="2026 Recap Preview 7">
+                <img src="recap-8.jpg" alt="2026 Recap Preview 8">
+                <img src="recap-9.jpg" alt="2026 Recap Preview 9">
+                <img src="recap-10.jpg" alt="2026 Recap Preview 10">
+                <img src="recap-11.jpg" alt="2026 Recap Preview 11">
+                <img src="recap-12.jpg" alt="2026 Recap Preview 12">
+                <img src="recap-13.jpg" alt="2026 Recap Preview 13">
+                <img src="recap-14.jpg" alt="2026 Recap Preview 14">
+            </div>
+
+        </div>
+
+        <div class="gallery-navigation">
+
+            <button onclick="moveGallery(-1)" aria-label="Previous photo">
+                ‹
+            </button>
+
+            <div class="gallery-dots" id="galleryDots">
+                <span class="active" onclick="goToPhoto(0)"></span>
+                <span onclick="goToPhoto(1)"></span>
+                <span onclick="goToPhoto(2)"></span>
+                <span onclick="goToPhoto(3)"></span>
+                <span onclick="goToPhoto(4)"></span>
+                <span onclick="goToPhoto(5)"></span>
+                <span onclick="goToPhoto(6)"></span>
+                <span onclick="goToPhoto(7)"></span>
+                <span onclick="goToPhoto(8)"></span>
+                <span onclick="goToPhoto(9)"></span>
+                <span onclick="goToPhoto(10)"></span>
+                <span onclick="goToPhoto(11)"></span>
+                <span onclick="goToPhoto(12)"></span>
+                <span onclick="goToPhoto(13)"></span>
+            </div>
+
+            <button onclick="moveGallery(1)" aria-label="Next photo">
+                ›
+            </button>
+
+        </div>
+
+        <p class="gallery-caption">
+            Swipe to explore all 14 photos
+        </p>
+
+    </div>
+
+    <div class="details">
+
+        <div class="label">DIGITAL MEMORY TEMPLATE</div>
+
+        <h2>2026 Recap Template</h2>
+
+        <p class="description">
+            Celebrate your year with a beautiful collection of memories.
+            Turn your favorite photos and unforgettable moments
+            into a creative 2026 Recap.
+        </p>
+
+        <div class="price">₱89.00</div>
+
+        <button class="buy-button" onclick="buyNow()">
+            Buy Now
+        </button>
+
+        <button class="copy-button" onclick="copyProductURL()">
+            Copy Product URL
+        </button>
+
+        <p class="note">
+            Digital product only. No physical item will be shipped.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="section">
+    <h3>What's Included</h3>
+
+    <ul>
+        <li>2026 Recap Digital Template</li>
+        <li>14 photo pages or previews</li>
+        <li>Creative memory presentation</li>
+        <li>Digital product access after purchase</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h3>Make Your 2026 Memories Special</h3>
+
+    <p>
+        Look back on your favorite experiences, special celebrations,
+        and unforgettable moments. Bring your memories together
+        in one beautiful visual recap.
+    </p>
+</div>
+
+<div class="section">
+    <h3>How It Works</h3>
+
+    <p>
+        1. Purchase your digital template.<br>
+        2. Receive access to your product.<br>
+        3. Add your favorite photos and personalize your recap.<br>
+        4. Save and share your finished memories.
+    </p>
+</div>
+
+<footer>
+    © 2026 BellePixels | Beautiful Moments, Beautiful Designs
+</footer>
+
+<script>
+
+const galleryTrack = document.getElementById("galleryTrack");
+const galleryDots = document.querySelectorAll("#galleryDots span");
+
+let currentPhoto = 0;
+
+function goToPhoto(index) {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    if (index < 0 || index >= photos.length) {
+        return;
+    }
+
+    currentPhoto = index;
+
+    galleryTrack.scrollTo({
+        left: photos[index].offsetLeft,
+        behavior: "smooth"
+    });
+
+    updateDots();
+}
+
+function moveGallery(direction) {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    currentPhoto += direction;
+
+    if (currentPhoto >= photos.length) {
+        currentPhoto = 0;
+    }
+
+    if (currentPhoto < 0) {
+        currentPhoto = photos.length - 1;
+    }
+
+    goToPhoto(currentPhoto);
+}
+
+function updateDots() {
+
+    galleryDots.forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentPhoto);
+    });
+
+}
+
+galleryTrack.addEventListener("scroll", () => {
+
+    const photos = galleryTrack.querySelectorAll("img");
+
+    let closest = 0;
+    let smallestDistance = Infinity;
+
+    photos.forEach((photo, index) => {
+
+        const distance = Math.abs(
+            photo.offsetLeft - galleryTrack.scrollLeft
+        );
+
+        if (distance < smallestDistance) {
+            smallestDistance = distance;
+            closest = index;
+        }
+
+    });
+
+    currentPhoto = closest;
+    updateDots();
+
+});
+
+function buyNow() {
+    window.location.href =
+        "checkout.html?product=2026%20Recap&price=89";
+}
+
+function copyProductURL() {
+    navigator.clipboard.writeText(window.location.href)
+        .then(() => {
+            alert("Product URL copied successfully!");
+        })
+        .catch(() => {
+            alert("Please copy the product URL from your browser.");
+        });
+}
+
+</script>
+
+</body>
+</html>
