@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Checkout | BellePixels</title>
 
 <style>
@@ -18,9 +17,7 @@
     --muted: #858B80;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -134,8 +131,11 @@ button {
     color: white;
 }
 
-button:hover {
-    opacity: 0.9;
+button:hover { opacity: 0.9; }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .success {
@@ -145,6 +145,17 @@ button:hover {
     border-radius: 12px;
     margin-top: 20px;
     line-height: 1.6;
+}
+
+.error {
+    display: none;
+    background: #fff0ed;
+    color: #a33c2d;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 footer {
@@ -183,10 +194,7 @@ footer {
 
     <div class="checkout-grid">
 
-        <!-- PRODUCT DETAILS -->
-
         <div class="card">
-
             <h2>Your Order</h2>
 
             <div class="product-name" id="productName">
@@ -197,26 +205,18 @@ footer {
                 Digital product from BellePixels
             </p>
 
-            <div class="price" id="productPrice">
-                ₱79.00
-            </div>
+            <div class="price" id="productPrice">₱79.00</div>
 
             <hr style="border:0;border-top:1px solid #eee;margin:22px 0;">
 
             <p class="note">
-                ✔ Digital product
-                <br>
-                ✔ Payment verification required
-                <br>
+                ✔ Digital product<br>
+                ✔ Payment verification required<br>
                 ✔ Product link sent after confirmation
             </p>
-
         </div>
 
-        <!-- QR PAYMENT -->
-
         <div class="card">
-
             <h2>Scan to Pay</h2>
 
             <p class="note">
@@ -226,21 +226,16 @@ footer {
             </p>
 
             <div class="qr-container">
-
                 <img src="gcash-qr.jpg"
                      alt="BellePixels Payment QR Code">
-
             </div>
 
             <p class="note" style="text-align:center;">
                 Transfer fees may apply.
             </p>
-
         </div>
 
     </div>
-
-    <!-- PAYMENT FORM -->
 
     <div class="card" style="margin-top:25px;">
 
@@ -255,51 +250,47 @@ footer {
         <form id="paymentForm">
 
             <label>Customer Name</label>
-
             <input type="text"
                    id="customerName"
                    placeholder="Enter your name"
                    required>
 
             <label>Email Address</label>
-
             <input type="email"
                    id="customerEmail"
                    placeholder="Enter your email"
                    required>
 
             <label>Payment Reference Number</label>
-
             <input type="text"
                    id="referenceNumber"
                    placeholder="Enter payment reference"
                    required>
 
             <label>Payment Amount (₱)</label>
-
             <input type="number"
                    id="paymentAmount"
                    placeholder="Enter amount paid"
                    step="0.01"
+                   min="0.01"
                    required>
 
-            <button type="submit" class="primary">
+            <button type="submit" class="primary" id="submitButton">
                 Submit Payment Details
             </button>
 
         </form>
 
+        <div class="error" id="errorMessage"></div>
+
         <div class="success" id="successMessage">
-
-            <strong>Payment Details Submitted!</strong>
-
+            <strong>Order Information Submitted!</strong>
             <p>
-                Your details have been prepared.
-                Your payment is still pending verification.
+                Your order information has been recorded.
+                Your payment is still pending manual verification.
                 Your product link will be sent after
                 payment confirmation.
             </p>
-
         </div>
 
     </div>
@@ -312,43 +303,109 @@ footer {
 
 <script>
 
-// PRODUCT INFORMATION FROM URL
+// GOOGLE APPS SCRIPT WEB APP URL
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycby6xQK8n3yv28iuGvvKM0-c7aIm3-JV_G32Sh6PcnJqNrn1q1gIZGlBLt-kJihL-NOUMw/exec";
 
+// PRODUCT INFORMATION
 const params = new URLSearchParams(window.location.search);
 
-const product = params.get("product");
-const price = params.get("price");
+const product = params.get("product") || "Anniversary Canva Template";
+const price = Number(params.get("price") || 79);
 
-if (product) {
-    document.getElementById("productName").textContent = product;
-}
+document.getElementById("productName").textContent = product;
 
-if (price && !isNaN(price) && Number(price) > 0) {
-    document.getElementById("productPrice").textContent =
-        "₱" + Number(price).toFixed(2);
-}
+document.getElementById("productPrice").textContent =
+    "₱" + price.toFixed(2);
 
 // PAYMENT FORM
+const paymentForm = document.getElementById("paymentForm");
+const submitButton = document.getElementById("submitButton");
+const successMessage = document.getElementById("successMessage");
+const errorMessage = document.getElementById("errorMessage");
 
-document.getElementById("paymentForm")
-.addEventListener("submit", function(event) {
+paymentForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const amount = Number(
-        document.getElementById("paymentAmount").value
-    );
+    successMessage.style.display = "none";
+    errorMessage.style.display = "none";
 
-    const expectedPrice = Number(price || 79);
+    const customerName =
+        document.getElementById("customerName").value.trim();
 
-    if (amount !== expectedPrice) {
-        alert("Please enter the exact product price.");
+    const customerEmail =
+        document.getElementById("customerEmail").value.trim();
+
+    const referenceNumber =
+        document.getElementById("referenceNumber").value.trim();
+
+    const paymentAmount =
+        Number(document.getElementById("paymentAmount").value);
+
+    if (!Number.isFinite(price) || price <= 0) {
+        errorMessage.textContent = "Invalid product price. Please return to the product page.";
+        errorMessage.style.display = "block";
         return;
     }
 
-    document.getElementById("successMessage").style.display = "block";
+    if (paymentAmount !== price) {
+        errorMessage.textContent =
+            "Please enter the exact product price of ₱" + price.toFixed(2);
+        errorMessage.style.display = "block";
+        return;
+    }
 
-    document.getElementById("paymentForm").reset();
+    const orderData = {
+        customerName: customerName,
+        customerEmail: customerEmail,
+        product: product,
+        referenceNumber: referenceNumber,
+        price: price,
+        paymentAmount: paymentAmount
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to contact the order server.");
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+            throw new Error(result.message || "Order submission failed.");
+        }
+
+        successMessage.style.display = "block";
+        paymentForm.reset();
+
+    } catch (error) {
+
+        errorMessage.textContent =
+            "We could not confirm your submission. " +
+            "Please try again or contact BellePixels. " +
+            "Details: " + error.message;
+
+        errorMessage.style.display = "block";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Payment Details";
+
+    }
 
 });
 
