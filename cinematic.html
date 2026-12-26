@@ -86,6 +86,10 @@ header {
     min-width: 0;
 }
 
+.gallery-wrapper {
+    position: relative;
+}
+
 .gallery-track {
     display: flex;
     overflow-x: auto;
@@ -108,6 +112,42 @@ header {
     scroll-snap-align: center;
     display: block;
 }
+
+/* GALLERY ARROWS */
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    color: var(--sage-dark);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-arrow.prev {
+    left: 10px;
+}
+
+.gallery-arrow.next {
+    right: 10px;
+}
+
+.gallery-arrow:hover {
+    background: var(--sage-dark);
+    color: white;
+}
+
+/* GALLERY DOTS */
 
 .gallery-dots {
     display: flex;
@@ -250,6 +290,12 @@ footer {
         height: 350px;
     }
 
+    .gallery-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+
     .product-info h1 {
         font-size: 23px;
     }
@@ -262,6 +308,8 @@ footer {
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
     <div class="brand">BellePixels</div>
@@ -280,19 +328,35 @@ footer {
 
         <div class="gallery">
 
-            <div class="gallery-track" id="galleryTrack">
+            <div class="gallery-wrapper">
 
-                <img src="cinematic-1.jpg"
-                     alt="Cinematic Theme Preview 1">
+                <button class="gallery-arrow prev"
+                        onclick="changeSlide(-1)"
+                        aria-label="Previous photo">
+                    &#10094;
+                </button>
 
-                <img src="cinematic-2.jpg"
-                     alt="Cinematic Theme Preview 2">
+                <div class="gallery-track" id="galleryTrack">
 
-                <img src="cinematic-3.jpg"
-                     alt="Cinematic Theme Preview 3">
+                    <img src="cinematic-1.jpg"
+                         alt="Cinematic Theme Preview 1">
 
-                <img src="cinematic-4.jpg"
-                     alt="Cinematic Theme Preview 4">
+                    <img src="cinematic-2.jpg"
+                         alt="Cinematic Theme Preview 2">
+
+                    <img src="cinematic-3.jpg"
+                         alt="Cinematic Theme Preview 3">
+
+                    <img src="cinematic-4.jpg"
+                         alt="Cinematic Theme Preview 4">
+
+                </div>
+
+                <button class="gallery-arrow next"
+                        onclick="changeSlide(1)"
+                        aria-label="Next photo">
+                    &#10095;
+                </button>
 
             </div>
 
@@ -428,6 +492,24 @@ function updateDots(index) {
     });
 
 }
+
+/* LEFT AND RIGHT ARROWS */
+
+function changeSlide(direction) {
+
+    const currentIndex = Math.round(
+        galleryTrack.scrollLeft / galleryTrack.clientWidth
+    );
+
+    const nextIndex = Math.max(
+        0,
+        Math.min(3, currentIndex + direction)
+    );
+
+    goToSlide(nextIndex);
+}
+
+/* UPDATE DOTS WHEN SWIPING */
 
 galleryTrack.addEventListener("scroll", () => {
 
